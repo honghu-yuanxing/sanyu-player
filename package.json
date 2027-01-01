@@ -1,6 +1,6 @@
 {
   "name": "sanyu-video",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "三羽视频 SANYU VIDEO - 本地视频播放器 A lightweight local video player for Windows",
   "main": "main.js",
   "license": "MIT",

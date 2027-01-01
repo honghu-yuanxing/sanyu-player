@@ -645,11 +645,10 @@ api2.getVersion().then((v) => {
   if (el && v) el.textContent = 'v' + v;
 }).catch(() => {});
 // 音量：滑块位置 0-100 就是显示百分比，50% = 原声（mpv 100）
-// v3：撤销 v2 错误的 ÷2 缩放（它把 50% 变成了 25%）
-if (!settings.volV3) {
-  if (settings.volV2 && typeof settings.volume === 'number') {
-    settings.volume = Math.min(1, settings.volume * 2);
-  }
+// 一次性复位：旧版迁移逻辑把数值弄乱（50%→25% / 50%→100%），统一重置为 50% 原声
+if (!settings.volV4) {
+  settings.volume = 0.5;
+  settings.volV4 = true;
   settings.volV3 = true;
   localStorage.setItem('hhv:settings', JSON.stringify(settings));
 }
