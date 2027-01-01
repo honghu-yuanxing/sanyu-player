@@ -18,7 +18,7 @@ const state = {
   time: 0, duration: 0, pause: true, volume: 0.8, speed: 1, muted: false, path: ''
 };
 
-const settings = loadJSON('hhv:settings', { volume: 0.8, speed: 1 });
+const settings = loadJSON('hhv:settings', { volume: 0.5, speed: 1 });
 
 /* ---------- 界面语言（跟随系统，可手动切换） ---------- */
 const I18N = {
@@ -340,7 +340,7 @@ async function playAt(i) {
     await cmd(['seek', saved, 'absolute']);
     toast(t('resumed'));
   }
-  await cmd(['set_property', 'volume', Math.round(settings.volume * 100)]);
+  await cmd(['set_property', 'volume', Math.round(settings.volume * 200)]);
   await cmd(['set_property', 'speed', settings.speed || 1]);
 }
 
@@ -364,7 +364,8 @@ async function setVolume(v) {
   $('volLabel').textContent = Math.round(v * 100);
   settings.volume = v;
   localStorage.setItem('hhv:settings', JSON.stringify(settings));
-  await cmd(['set_property', 'volume', Math.round(v * 100)]);
+  // 滑块50% = 原声(mpv 100)，最高加强到2倍(mpv 200)
+  await cmd(['set_property', 'volume', Math.round(v * 200)]);
 }
 async function toggleMute() {
   state.muted = !state.muted;
@@ -547,7 +548,7 @@ api2.onMpvEvent((msg) => {
       localStorage.setItem('hhv:pos:' + playlist[current].path, String(state.time));
     }
   } else if (name === 'volume') {
-    if (typeof data === 'number') { state.volume = data / 100; }
+    if (typeof data === 'number') { state.volume = Math.min(1, data / 200); }
   } else if (name === 'speed') {
     if (typeof data === 'number') {
       state.speed = data;
@@ -643,7 +644,13 @@ api2.getVersion().then((v) => {
   const el = $('appVersion');
   if (el && v) el.textContent = 'v' + v;
 }).catch(() => {});
-volume.value = settings.volume ?? 0.8;
+// 旧版音量映射迁移：v1.0.6及以前 滑块100%=原声；现在50%=原声
+if (settings.volume !== undefined && !settings.volV2) {
+  settings.volume = Math.min(1, settings.volume / 2);
+  settings.volV2 = true;
+  localStorage.setItem('hhv:settings', JSON.stringify(settings));
+}
+volume.value = settings.volume ?? 0.5;
 $('volLabel').textContent = Math.round((settings.volume ?? 0.8) * 100);
 $('speedLabel').textContent = (settings.speed || 1).toFixed(2).replace(/0$/, '') + 'x';
 setTimeout(pollState, 1500);

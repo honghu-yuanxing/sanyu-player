@@ -35,6 +35,7 @@ class MpvController {
       '--keep-open=yes',
       '--input-ipc-server=' + this.ipcPath,
       '--no-config',
+      '--volume-max=200',      // 音量滑块50%=原声，最高2倍
       '--msg-level=all=error',
       '--osc=no',              // 关闭 mpv 自带控制栏，用我们的界面
       '--border=no',
