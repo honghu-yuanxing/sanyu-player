@@ -4,16 +4,6 @@ const path = require('path');
 const fs = require('fs');
 const MpvController = require('./mpv-controller');
 
-// 更名迁移：首次启动把旧版数据目录 sanyu-video 复制到 sanyu-player，保留语言/音量/续播记录
-try {
-  const appData = process.env.APPDATA || app.getPath('appData');
-  const oldDir = path.join(appData, 'sanyu-video');
-  const newDir = path.join(appData, 'sanyu-player');
-  if (fs.existsSync(oldDir) && !fs.existsSync(newDir)) {
-    fs.cpSync(oldDir, newDir, { recursive: true });
-  }
-} catch {}
-
 // 视频由 mpv 原生窗口渲染，Electron 层不需要 GPU；
 // 关闭硬件加速并使用 no-sandbox，避免部分无 GPU 环境下
 // GPU 进程崩溃（FATAL: GPU process isn't usable. Goodbye）

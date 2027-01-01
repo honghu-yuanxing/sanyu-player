@@ -39,7 +39,7 @@ English notes:
 - 视频截图：点相机按钮或按 `C`，自动保存到 `图片\三羽播放器截图`（详见下方「截图保存在哪里」）· Video screenshot saved to `Pictures\三羽播放器截图`
 - 全屏播放，鼠标静止 2.5 秒自动隐藏控制栏，`Esc` 退出 · Immersive fullscreen with auto-hiding controls
 - 记住每个视频的播放位置，下次自动续播 · Per-file resume
-- 界面语言自动跟随系统，标题栏下拉可手动切换 15 种语言（含简体/繁體中文）· 15-language UI, follows system and switchable from the title bar
+- 界面语言自动跟随系统，标题栏语言按钮可手动切换 15 种语言（含简体/繁體中文）· 15-language UI, follows system and switchable from the title bar
 - 关联 18 种常见视频格式，双击直接打开 · 18 file-format associations
 - **不联网、无遥测、无广告** · No network, no telemetry, no ads
 
