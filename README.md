@@ -14,7 +14,7 @@
 
 ## Download | 下载
 
-到 [Releases](../../releases) 下载最新版 `三羽播放器-安装包-x.x.x.exe`：
+到 [Releases](../../releases) 下载最新版 `SanyuPlayer-Setup-x.x.x.exe`（本地分发包名为 `三羽播放器-安装包-x.x.x.exe`）：
 
 - 安装包只有一个版本：默认安装到 `%LOCALAPPDATA%\Programs\sanyu-player`，安装时可点「浏览/更改目录」换到其他盘或文件夹
 - 无需管理员权限、无需预装 Python；安装自动创建桌面快捷方式，安装目录附 `DISCLAIMER.txt`（使用条款）与许可证全文
