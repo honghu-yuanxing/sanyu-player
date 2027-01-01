@@ -205,9 +205,13 @@ if (startFile) pendingFile = startFile;
 /* ---------- 界面语言（主进程侧：对话框标题/过滤器） ---------- */
 // 默认跟随系统语言；渲染层可经 IPC 覆盖（手动切换）
 const I18N_MAIN = {
-  zh: {
+  zhHans: {
     openTitle: '打开视频', videoFiles: '视频文件', allFiles: '所有文件',
     saveTitle: '保存截图', pngFiles: 'PNG 图片', screenshot: '截图.png'
+  },
+  zhHant: {
+    openTitle: '開啟影片', videoFiles: '影片檔案', allFiles: '所有檔案',
+    saveTitle: '儲存截圖', pngFiles: 'PNG 圖片', screenshot: '截圖.png'
   },
   en: {
     openTitle: 'Open Video', videoFiles: 'Video Files', allFiles: 'All Files',
@@ -262,11 +266,13 @@ const I18N_MAIN = {
     saveTitle: 'حفظ اللقطة', pngFiles: 'صورة PNG', screenshot: 'screenshot.png'
   }
 };
-const LANG_LIST = ['zh', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'tr', 'vi', 'th', 'ar'];
+const LANG_LIST = ['zhHans', 'zhHant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'tr', 'vi', 'th', 'ar'];
 function detectLang(locale) {
   const l = String(locale || 'en').toLowerCase();
-  if (l.startsWith('zh')) return 'zh';
-  for (const code of LANG_LIST) { if (code !== 'zh' && l.startsWith(code)) return code; }
+  if (l.startsWith('zh')) {
+    return /(tw|hk|mo|hant)/.test(l) ? 'zhHant' : 'zhHans';
+  }
+  for (const code of LANG_LIST) { if (l.startsWith(code)) return code; }
   return 'en';
 }
 let mainLang = detectLang(app.getLocale());

@@ -22,7 +22,7 @@ const settings = loadJSON('hhv:settings', { volume: 0.8, speed: 1 });
 
 /* ---------- 界面语言（跟随系统，可手动切换） ---------- */
 const I18N = {
-  zh: {
+  zhHans: {
     no_video: '未打开视频', open_video: '选择视频', empty_hint: '拖入视频文件，或点击打开',
     drop_open: '松开以打开视频', playlist: '播放列表', clear: '清空', total: '共', files: '个文件',
     remove: '移除',
@@ -34,6 +34,19 @@ const I18N = {
     resumed: '已恢复到上次播放位置', need_video: '请先打开视频', shot_saved: '截图已保存',
     shot_fail: '截图失败：', folder_opened: '已打开所在文件夹',
     app: '三羽视频'
+  },
+  zhHant: {
+    no_video: '未開啟影片', open_video: '選擇影片', empty_hint: '拖入影片檔案，或點擊開啟',
+    drop_open: '放開以開啟影片', playlist: '播放清單', clear: '清空', total: '共', files: '個檔案',
+    remove: '移除',
+    minimize: '最小化', maximize: '最大化', close: '關閉',
+    prev: '上一個 (PageUp)', playpause: '播放/暫停 (空格)', next: '下一個 (PageDown)',
+    stop: '停止 (S)', mute: '靜音 (M)', speed: '倍速', shot: '截圖 (C)',
+    folder: '開啟所在資料夾 (D)', list: '播放清單 (L)', full: '全螢幕 (F)',
+    no_format: '未找到支援的影片格式', added: (n) => `已新增 ${n} 個檔案`,
+    resumed: '已恢復到上次播放位置', need_video: '請先開啟影片', shot_saved: '截圖已儲存',
+    shot_fail: '截圖失敗：', folder_opened: '已開啟所在資料夾',
+    app: '三羽視頻'
   },
   en: {
     no_video: 'No video opened', open_video: 'Open Video', empty_hint: 'Drop a video here, or click to open',
@@ -205,17 +218,20 @@ const I18N = {
     app: 'SANYU VIDEO'
   }
 };
-// 语言循环顺序与按钮上的原生显示名（按钮 = 点击后切换到的下一个语言）
-const LANG_ORDER = ['zh', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'tr', 'vi', 'th', 'ar'];
-const LANG_LABEL = { zh: '中文', en: 'EN', ja: '日本語', ko: '한국어', es: 'ES', fr: 'FR', de: 'DE', pt: 'PT', ru: 'RU', it: 'IT', tr: 'TR', vi: 'VI', th: 'TH', ar: 'AR' };
+// 语言循环顺序（下拉菜单按此排列）
+const LANG_ORDER = ['zhHans', 'zhHant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'tr', 'vi', 'th', 'ar'];
+const LANG_LABEL = { zhHans: '简体中文', zhHant: '繁體中文', en: 'English', ja: '日本語', ko: '한국어', es: 'Español', fr: 'Français', de: 'Deutsch', pt: 'Português', ru: 'Русский', it: 'Italiano', tr: 'Türkçe', vi: 'Tiếng Việt', th: 'ไทย', ar: 'العربية' };
 function detectLang() {
   const nav = (navigator.language || 'en').toLowerCase();
+  if (nav.startsWith('zh')) {
+    return /(tw|hk|mo|hant)/.test(nav) ? 'zhHant' : 'zhHans';
+  }
   for (const code of LANG_ORDER) { if (nav.startsWith(code)) return code; }
   return 'en';
 }
 let LANG = (settings.lang && I18N[settings.lang]) ? settings.lang : detectLang();
 function t(key, ...args) {
-  const v = (I18N[LANG] || I18N.zh)[key];
+  const v = (I18N[LANG] || I18N.zhHans)[key];
   if (v === undefined) return key;
   return typeof v === 'function' ? v(...args) : v;
 }
@@ -224,11 +240,10 @@ function applyLang() {
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
   const btn = $('btnLang');
   if (btn) {
-    const next = LANG_ORDER[(LANG_ORDER.indexOf(LANG) + 1) % LANG_ORDER.length];
-    btn.textContent = LANG_LABEL[next];
-    btn.title = LANG === 'zh' ? '切换语言 / Switch language' : 'Switch language / 切换语言';
+    btn.textContent = (LANG_LABEL[LANG] || LANG) + ' ▾';
+    btn.title = 'Language / 语言';
   }
-  document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : (LANG === 'en' ? 'en' : LANG);
+  document.documentElement.lang = LANG === 'zhHant' ? 'zh-Hant' : (LANG === 'zhHans' ? 'zh-Hans' : (LANG === 'en' ? 'en' : LANG));
   if (current < 0) { $('titleFile').textContent = t('no_video'); document.title = t('app'); }
 }
 
@@ -414,14 +429,48 @@ $('btnMin').onclick = () => api2.win('minimize');
 $('btnMax').onclick = () => api2.win('maximize');
 $('btnClose').onclick = () => api2.win('close');
 
-// 语言切换：循环切换 14 种语言，保存偏好并通知主进程（对话框标题同步切换）
-$('btnLang').onclick = () => {
-  LANG = LANG_ORDER[(LANG_ORDER.indexOf(LANG) + 1) % LANG_ORDER.length];
-  settings.lang = LANG;
+// 语言下拉菜单（原生显示名 + 当前语言勾选）
+const langMenu = $('langMenu');
+// 排序：客户系统已安装的语言排最前（按系统偏好顺序），其余按使用频率，再按默认顺序
+function langSortedOrder() {
+  const use = settings.langUse || {};
+  const sys = (navigator.languages || [navigator.language || 'en']).map(l => String(l).toLowerCase());
+  const sysMatch = [];
+  for (const l of sys) {
+    let m = null;
+    if (l.startsWith('zh')) m = /(tw|hk|mo|hant)/.test(l) ? 'zhHant' : 'zhHans';
+    else { const c = LANG_ORDER.find(c => c !== 'zhHant' && l.startsWith(c)); if (c) m = c; }
+    if (m && !sysMatch.includes(m)) sysMatch.push(m);
+  }
+  const rest = LANG_ORDER.filter(c => !sysMatch.includes(c))
+    .sort((a, b) => (use[b] || 0) - (use[a] || 0));
+  return [...sysMatch, ...rest];
+}
+function buildLangMenu() {
+  langMenu.innerHTML = '';
+  langSortedOrder().forEach(code => {
+    const it = document.createElement('div');
+    it.className = 'lang-item' + (code === LANG ? ' active' : '');
+    it.dataset.lang = code;
+    it.innerHTML = `<span>${LANG_LABEL[code]}</span><span class="check">✓</span>`;
+    it.onclick = () => { setLang(code); };
+    langMenu.appendChild(it);
+  });
+}
+function setLang(code) {
+  LANG = code;
+  settings.lang = code;
+  settings.langUse = { ...(settings.langUse || {}), [code]: (settings.langUse[code] || 0) + 1 };
   localStorage.setItem('hhv:settings', JSON.stringify(settings));
-  api2.setLanguage(LANG);
+  api2.setLanguage(code);
+  buildLangMenu();
   applyLang();
-};
+  langMenu.classList.add('hidden');
+}
+$('btnLang').onclick = (e) => { e.stopPropagation(); langMenu.classList.toggle('hidden'); };
+document.addEventListener('click', () => langMenu.classList.add('hidden'));
+langMenu.onclick = (e) => e.stopPropagation();
+buildLangMenu();
 
 volume.oninput = () => setVolume(parseFloat(volume.value));
 seek.oninput = () => {
