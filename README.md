@@ -1,51 +1,62 @@
-# 鸿鹄视频
+# 三羽视频 | SANYU VIDEO
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey)
-![Version](https://img.shields.io/badge/version-1.0.5-green)
+![Version](https://img.shields.io/badge/version-1.0.6-green)
 
-一个基于 Electron + mpv 的本地视频播放器。拖入即播，支持播放列表、倍速、截图、全屏和文件关联。
+三根羽毛，一个播放器。基于 Electron + mpv 的本地视频播放器：拖入即播、双语言界面（自动跟随系统）、18 种格式文件关联、绝不联网。
 
-## 下载
+> Three feathers, one player. A local video player for Windows built on Electron + mpv: drag-and-drop playback, automatic English/Chinese UI, 18 file-format associations, and strictly zero network access.
 
-到本仓库的 [Releases](../../releases) 页面下载安装包，选择最新版本，下载 `HonghuVideo-Setup-x.x.x.exe`：
+| 主界面 Main Window | 播放中 Playback |
+| --- | --- |
+| ![主界面](docs/screenshot-main.png) | ![播放中](docs/screenshot-playing.png) |
 
-- 双击即装，固定安装到 `%LOCALAPPDATA%\Programs\honghu-video`
-- 安装过程自动创建桌面快捷方式，无需管理员权限，也不需要预装 Python 或解压软件
-- 安装目录下附有 `DISCLAIMER.txt`（使用条款）与许可证全文，安装完成后可直接查阅
+## Download | 下载
 
-**系统要求**：Windows 10 / 11（64 位）。不支持 32 位系统、macOS 与 Linux。
+到 [Releases](../../releases) 下载最新版 `SanyuVideo-Setup-x.x.x.exe`：
 
-> 注：文件名使用英文是因为发布平台对中文文件名兼容性有限，程序与界面本身仍是「鸿鹄视频」。
+- 双击即装，固定安装到 `%LOCALAPPDATA%\Programs\sanyu-video`，无需管理员权限、无需预装 Python
+- 安装自动创建桌面快捷方式；安装目录附 `DISCLAIMER.txt`（使用条款）与许可证全文
+- **系统要求**：Windows 10 / 11（64 位）
 
-> **首次运行提示**：程序未做数字签名，Windows 可能弹出蓝色提示「Windows 已保护你的电脑」。点击「更多信息」→「仍要运行」即可，只需操作一次。
+English notes:
 
-## 功能
+- One-click install to `%LOCALAPPDATA%\Programs\sanyu-video` (no admin rights, no Python required)
+- Desktop shortcut is created automatically; `DISCLAIMER.txt` and license texts are included in the install folder
+- **Requires** Windows 10 / 11 (64-bit)
+- The UI language follows your system language automatically (English for non-Chinese systems). Switch anytime with the **EN / 中** button in the title bar
+- The app is not code-signed: if Windows SmartScreen appears on first run, click **More info → Run anyway** (once)
 
-- 拖入视频文件即可播放，或点击「选择视频」打开
-- 播放列表：批量打开多个文件，上一个 / 下一个切换
-- 拖动进度条跳转，自由调节音量
-- 倍速播放（0.5x ~ 2x）
-- 视频截图（保存到视频同目录）
-- 全屏播放，鼠标静止 2.5 秒自动隐藏控制栏，`Esc` 退出
-- 记住每个视频的播放位置，下次打开自动续播
-- 关联 18 种常见视频格式，双击视频文件直接用鸿鹄视频打开
-- 打开视频所在文件夹
+> **首次运行提示**：程序未做数字签名，Windows 可能弹出「Windows 已保护你的电脑」。点「更多信息」→「仍要运行」即可，只需操作一次。
 
-支持格式：`mp4` `mkv` `avi` `mov` `flv` `wmv` `webm` `m4v` `ts` `m2ts` `rmvb` `rm` `mpg` `mpeg` `3gp` `vob` `dat` `asf`
+## 功能 Features
 
-## 快捷键
+- 拖入视频文件即可播放，或点击「选择视频」打开 · Drag-and-drop or click to open
+- 播放列表：批量打开、上/下一个切换 · Playlist with batch open and prev/next
+- 倍速播放（0.5x ~ 2x）· Variable speed playback
+- 视频截图 · Video screenshot
+- 全屏播放，鼠标静止 2.5 秒自动隐藏控制栏，`Esc` 退出 · Immersive fullscreen with auto-hiding controls
+- 记住每个视频的播放位置，下次自动续播 · Per-file resume
+- 界面语言自动跟随系统，标题栏可手动切换 中/EN · UI language follows system, manual toggle in title bar
+- 关联 18 种常见视频格式，双击直接打开 · 18 file-format associations
+- **不联网、无遥测、无广告** · No network, no telemetry, no ads
 
-| 按键 | 功能 | 按键 | 功能 |
+支持格式 Supported formats：
+`mp4` `mkv` `avi` `mov` `flv` `wmv` `webm` `m4v` `ts` `m2ts` `rmvb` `rm` `mpg` `mpeg` `3gp` `vob` `dat` `asf`
+
+## 快捷键 Keyboard Shortcuts
+
+| 按键 Key | 功能 Function | 按键 Key | 功能 Function |
 | --- | --- | --- | --- |
-| `空格` | 播放 / 暂停 | `F` | 全屏切换 |
-| `←` / `→` | 后退 / 前进 5 秒 | `Esc` | 退出全屏 |
-| `↑` / `↓` | 音量 + / - | `M` | 静音切换 |
-| `PageUp` / `PageDown` | 上一个 / 下一个 | `S` | 停止 |
-| `C` | 截图 | `D` | 打开所在文件夹 |
-| `L` | 显示 / 隐藏播放列表 | `O` | 打开文件 |
+| `空格/Space` | 播放 / 暂停 Play/Pause | `F` | 全屏 Fullscreen |
+| `←` / `→` | ±5 秒 Seek ±5s | `Esc` | 退出全屏 Exit fullscreen |
+| `↑` / `↓` | 音量 Volume | `M` | 静音 Mute |
+| `PageUp` / `PageDown` | 上/下一个 Prev/Next | `S` | 停止 Stop |
+| `C` | 截图 Screenshot | `D` | 打开所在文件夹 Open folder |
+| `L` | 播放列表 Playlist | `O` | 打开文件 Open file |
 
-## 从源码运行
+## 从源码运行 Running from Source
 
 需要 Node.js 18+。
 
@@ -56,51 +67,45 @@ npm run start
 
 `npm run start` 需要本机预先装好 mpv 和 Python，用于开发调试。普通用户请直接使用 Releases 里的安装包。
 
-## 从源码打包
+## 从源码打包 Building
 
-完整构建依赖以下三项（均为开源组件，需自行准备）：
-
-1. **Electron** / **electron-builder**：`npm install` 自动安装
-2. **mpv**：把 `mpv.exe` 放到 `vendor/mpv/` 目录（约 120 MB，因超过 GitHub 单文件 100 MB 上限，未纳入本仓库）
-3. **win-helper.exe**：由 `win-helper.py` 打包生成，需先安装 PyInstaller：
+1. **Electron / electron-builder**：`npm install` 自动安装
+2. **mpv**：把 `mpv.exe` 放到 `vendor/mpv/` 目录（约 120 MB，超过 GitHub 单文件上限，未纳入仓库）
+3. **win-helper.exe**：由 `win-helper.py` 打包：
    ```bash
    pyinstaller --onefile --console --name win-helper win-helper.py
    ```
-
-准备好后构建安装包：
 
 ```bash
 npm run dist
 ```
 
-产物在 `dist/` 目录。
-
-## 项目结构
+## 项目结构 Project Layout
 
 | 文件 | 作用 |
 | --- | --- |
-| `main.js` | Electron 主进程：窗口管理、与 mpv / helper 通信、文件关联 |
-| `renderer.js` | 渲染进程：播放控制、播放列表、快捷键 |
+| `main.js` | Electron 主进程：窗口管理、mpv / helper 通信、对话框多语言 |
+| `renderer.js` | 渲染进程：播放控制、播放列表、快捷键、界面双语 |
 | `preload.js` | 主进程与渲染进程之间的 IPC 桥接 |
 | `mpv-controller.js` | 通过 JSON IPC 控制 mpv |
 | `win-helper.py` | 创建原生子窗口容器，让 mpv 嵌入 Electron 窗口 |
-| `DISCLAIMER.txt` | 完整使用条款与免责声明，随安装包分发到安装目录 |
+| `DISCLAIMER.txt` | 完整使用条款与免责声明，随安装包分发 |
 | `index.html` / `style.css` | 界面与样式 |
 
-## 开源许可
+## 开源许可 License
 
-本项目自身的界面与控制逻辑代码采用 [MIT 许可](LICENSE)。
+本项目自身的界面与控制逻辑代码采用 [MIT 许可](LICENSE)。This project's own code is MIT-licensed.
 
-第三方组件各自适用其许可：
+第三方组件各自适用其许可 Third-party components:
 
-| 组件 | 许可 | 说明 |
+| 组件 Component | 许可 License | 说明 |
 | --- | --- | --- |
-| **mpv** | GPL v2+ | 安装包内已附带许可证全文：`vendor/mpv/LICENSE-GPLv2.txt`；仓库根目录也有 [LICENSE-GPLv2.txt](LICENSE-GPLv2.txt) |
-| **FFmpeg** | GPL v2+ | 随 mpv 静态链接，受 mpv 的 GPL 条款覆盖，许可全文同上 |
+| **mpv** | GPL v2+ | 许可证全文随安装包分发：`vendor/mpv/LICENSE-GPLv2.txt`；仓库根目录另有 [LICENSE-GPLv2.txt](LICENSE-GPLv2.txt) |
+| **FFmpeg** | GPL v2+ | 随 mpv 静态链接，受 mpv 的 GPL 条款覆盖 |
 | **Electron** | MIT | 许可证随安装包分发（`LICENSE.electron.txt`） |
 | **Chromium** | BSD 等多种 | 许可证随安装包分发（`LICENSES.chromium.html`） |
 | **electron-builder** | MIT | 仅构建时使用 |
-| **PyInstaller** | GPL v2+ 带例外 | 仅构建时使用，例外条款允许打包独立程序 |
+| **PyInstaller** | GPL v2+ 带例外 | 仅构建时使用 |
 
 ### 源码提供（GPL v2 §3）
 
@@ -108,97 +113,99 @@ npm run dist
 [mpv 官方仓库](https://github.com/mpv-player/mpv) 及 <https://mpv.io/> 的构建说明。
 
 依据 GPL v2 第 3 条，开发者承诺：**自本二进制分发之日起三年内，任何第三方
-均可通过 [Issues](https://github.com/honghu-yuanxing/honghu-video/issues)
-向开发者索取对应版本的完整源码及构建脚本**，开发者将无偿提供获取方式或
-代为转交。如需自行编译替代二进制，替换 `vendor/mpv/` 下的文件后重新打包即可。
+均可通过 [Issues](https://github.com/honghu-yuanxing/sanyu-video/issues)
+向开发者索取对应版本的完整源码及构建脚本**。如需自行编译替代二进制，
+替换 `vendor/mpv/` 下的文件后重新打包即可。
 
 ### GPL 与本项目许可的边界
 
 本项目自有代码（Electron 界面与控制逻辑）采用 MIT 许可。它与 mpv 之间通过
 **独立进程 + JSON IPC** 通信，不链接、不包含、不修改 mpv 的代码，二者在分发
 形式上构成聚合（mere aggregation）关系，因此 GPL v2 的传染性条款不延伸至
-本项目自有代码，MIT 许可有效。
+本项目自有代码。
 
-再分发包含 mpv 的安装包时，请保留安装包内的 GPL 许可证全文，并遵守 GPL v2 的
-相关条款。
+再分发包含 mpv 的安装包时，请保留安装包内的 GPL 许可证全文。
 
-### 专利提示
+### 专利提示 Patents
 
 本软件内置的编解码实现涉及 H.264/AVC、H.265/HEVC、AAC 等技术标准，相关专利
 由 MPEG LA、HEVC Advance、Via LA 等专利池或各自权利人管理。**本项目仅分发
-开源实现，不随附任何专利许可**。商业分发或大规模商用部署者应自行评估并取得
-所需授权，相关费用与责任由分发者承担。
+开源实现，不随附任何专利许可**。商业分发者应自行评估并取得所需授权。
 
-### 商标提示
+### 商标提示 Trademarks
 
-本项目与 mpv、FFmpeg、Electron 等项目无隶属、赞助或背书关系。文中提及的第
-三方名称与商标归各自权利人所有，仅用于指明技术依赖。
+本项目与 mpv、FFmpeg、Electron 等项目无隶属、赞助或背书关系。文中提及的第三方名称与商标归各自权利人所有。
 
-## 免责声明
+## 免责声明 Disclaimer
 
-> 完整条款随安装包分发，位于安装目录下的 `DISCLAIMER.txt`。以下为同一内容的摘要，二者不一致时以 `DISCLAIMER.txt` 为准。
+> 完整条款随安装包分发（`DISCLAIMER.txt`）。以下为摘要，二者不一致时以 `DISCLAIMER.txt` 为准。
+> Full terms ship with the installer; this is a summary. The Chinese text in `DISCLAIMER.txt` prevails.
 
 **一、工具定位与用途限定**
-本软件为通用本地视频播放工具，功能是播放使用者本机存储的视频文件。软件本身不包含、不捆绑、不提供任何影视内容，不提供内容检索、下载、上传或分享功能，界面亦不提供网络串流播放入口。软件未随包附带任何数字版权管理（DRM）解密组件（不含 libdvdcss，亦未附带 libaacs / libbdplus），对受技术措施保护的影碟或加密流媒体无法解密播放。软件作为工具本身不具有合法或非法的属性，其用途完全取决于使用者。
+本软件为通用本地视频播放工具，功能是播放使用者本机存储的视频文件。软件本身不包含、不捆绑、不提供任何影视内容，不提供内容检索、下载、上传或分享功能，界面亦不提供网络串流播放入口。软件未随包附带任何数字版权管理（DRM）解密组件（不含 libdvdcss，亦未附带 libaacs / libbdplus），对受技术措施保护的影碟或加密流媒体无法解密播放。
 
 **二、禁止用途**
 使用者不得将本软件用于下列行为，也不得为其提供便利：(1) 播放、复制、传播未经授权的影视内容；(2) 规避、破解任何技术保护措施、DRM 或付费访问机制；(3) 对任何网站、服务器或流媒体服务实施盗链、深度链接、批量抓取、自动化爬取，或绕过其访问控制、防盗链、频次限制；(4) 制作、传播法律禁止的内容；(5) 其他违反所在地法律法规的行为。上述行为均属使用者个人行为，开发者不参与、不知情、不予支持，亦不承担连带责任。
 
 **三、使用者责任**
-使用者须自行确保其使用行为符合所在国家或地区的适用法律、法规及监管要求，并保证其对其播放、复制或分发的视频文件拥有合法权利或已取得相应授权。任何借助本软件实施的违法违规行为，包括但不限于传播非法内容、侵犯他人知识产权、规避技术保护措施，或利用非法内容牟利等，均属使用者个人行为，由使用者自行承担全部法律责任，与本软件及其开发者无关。未成年人应在监护人指导下使用本软件，监护人对其被监护人的使用行为承担相应责任。本软件源代码采用 MIT 许可，允许合法范围内的商业使用与再分发；该许可不构成对任何违法行为的授权或认可。
+使用者须自行确保其使用行为符合所在国家或地区的适用法律、法规及监管要求，并保证其对其播放、复制或分发的视频文件拥有合法权利或已取得相应授权。任何借助本软件实施的违法违规行为均属使用者个人行为，由使用者自行承担全部法律责任。未成年人应在监护人指导下使用本软件。
 
 **四、责任免除**
-本软件按「现状」（AS IS）提供，不附带任何明示或暗示的保证，包括但不限于适销性、特定用途适用性及不侵权保证。在适用法律允许的最大范围内，开发者对于因使用或无法使用本软件而产生的任何直接、间接、附带、特殊或后果性损失（包括但不限于数据丢失、设备损坏或利润损失），不承担任何责任。使用者应自行备份重要文件。
+本软件按「现状」（AS IS）提供，不附带任何明示或暗示的保证。在适用法律允许的最大范围内，开发者对于因使用或无法使用本软件而产生的任何损失不承担任何责任。使用者应自行备份重要文件。
 
 **五、第三方内容**
-本软件不对使用者通过本软件播放的任何第三方内容的合法性、准确性或完整性负责，亦不参与、不干涉使用者与内容提供方之间的任何交易或约定。相关内容的权利归属与法律责任由内容提供方及使用者自行承担。本软件文档中引用的外部链接，其内容不受本软件控制，链接有效性及指向内容的变更开发者不作保证。
+本软件不对使用者播放的任何第三方内容的合法性、准确性或完整性负责。
 
 **六、数据隐私**
-本软件在用户本机运行，不含任何联网、遥测、数据采集或自动更新检查功能，不会收集、上传或向第三方发送用户的个人信息或文件数据。音量、倍速等偏好及播放进度仅保存在本机浏览器的本地存储中，视频截图由使用者主动触发并保存至本机指定目录。开发者不接触、不保存上述数据。
+本软件在用户本机运行，不含任何联网、遥测、数据采集或自动更新检查功能。偏好与播放进度仅保存在本机。开发者不接触、不保存任何用户数据。
 
 **七、知识产权**
-本软件的名称「鸿鹄视频」、图标及界面设计的权利归开发者所有。源代码依 [MIT 许可](LICENSE)开放使用；未经开发者书面许可，不得使用上述名称或图标暗示官方背书，或用于衍生产品的宣传。本软件所使用的字体、音视频编解码库等第三方资源归各自权利人所有。使用者通过 Issues 等渠道提交的反馈、建议与代码补丁，视为同意开发者以本项目采用的 MIT 许可无偿使用与再分发，且提交者保证不侵犯第三方权利。
+本软件的名称「三羽视频」及英文标识「SANYU VIDEO」、图标及界面设计的权利归开发者所有。源代码依 [MIT 许可](LICENSE)开放使用。使用者通过 Issues 提交的反馈与代码补丁，视为同意按 MIT 许可无偿使用与再分发。
 
 **八、第三方组件、开源许可与专利**
-本软件集成的第三方开源组件（mpv、FFmpeg、Electron、Chromium 等）适用各自独立的许可协议与免责声明，许可证全文随安装包分发，详见上文「开源许可」一节。本软件自有代码与 mpv 之间为聚合关系，GPL 不延伸至自有代码。软件内置的编解码实现涉及 H.264/AVC、H.265/HEVC、AAC 等标准，相关专利由各专利池管理，本项目**不随附任何专利许可**，商业分发者应自行取得授权。
+第三方开源组件适用各自独立的许可协议，许可证全文随安装包分发。本软件自有代码与 mpv 之间为聚合关系，GPL 不延伸至自有代码。内置编解码涉及 H.264/HEVC/AAC 等专利，本项目不随附任何专利许可。
 
 **九、条款效力、完整协议与法律适用**
-本声明构成开发者与使用者之间就本软件达成的完整约定。本声明各项条款彼此独立；若其中任何条款被认定为无效或不可执行，不影响其余条款的效力，该条款应在法律允许的最大范围内被解释为有效。本声明的解释与适用以中华人民共和国法律为准据法；因本声明引起的或与之相关的争议，由中华人民共和国境内有管辖权的人民法院管辖。本声明不排除任何国家或地区法律中不得通过约定排除的强制性规定；在不违反该等规定的范围内，本声明各项免责与限制条款应尽可能解释为有效。在适用法律允许的范围内，本声明不适用于因开发者故意或重大过失造成的损害，亦不免除依法不得免除的责任。本声明以简体中文撰写，如有其他语言译本仅供参考，以简体中文版本为准。开发者保留随时更新本声明的权利，更新后的声明自发布之日起生效。
+本声明构成完整约定；条款彼此独立，部分无效不影响其余。以中华人民共和国法律为准据法，争议由中华人民共和国境内有管辖权的人民法院管辖。本声明不排除不得通过约定排除的强制性规定。以简体中文版本为准。
 
 若使用者不同意上述条款，请停止使用本软件。
 
-## 卸载
+## 卸载 Uninstall
 
-任选其一：
+- 设置 → 应用 → 已安装的应用 → 找到「三羽视频」→ 卸载
+- 或在安装目录运行 `Uninstall 三羽视频.exe`
 
-- 设置 → 应用 → 已安装的应用 → 找到「鸿鹄视频」→ 卸载
-- 在安装目录（`%LOCALAPPDATA%\Programs\honghu-video`）运行 `Uninstall 鸿鹄视频.exe`
+卸载删除程序文件与本机偏好数据，不删除视频文件。
 
-卸载会删除程序文件与本机偏好数据，不会删除你的视频文件。
-
-## 常见问题
+## 常见问题 FAQ
 
 **双击视频仍用别的播放器打开？**
-Windows 对 `.mp4`、`.mkv` 等格式的默认程序有哈希保护，安装程序无法静默修改。请右键视频 → 打开方式 → 选择其他应用 → 鸿鹄视频 → 勾选「始终使用此应用」。
+Windows 对默认程序有哈希保护，安装程序无法静默修改。右键视频 → 打开方式 → 选择其他应用 → 三羽视频 → 勾选「始终使用此应用」。
+
+**How do I set SANYU VIDEO as the default player?**
+Right-click a video → Open with → Choose another app → **SANYU VIDEO** → check "Always".
 
 **首次运行提示「Windows 已保护你的电脑」？**
-程序未做数字签名，属正常现象。点击「更多信息」→「仍要运行」，只需操作一次。
+程序未签名，属正常现象。点「更多信息」→「仍要运行」，只需一次。
 
 **播放黑屏但有声音？**
-多为显卡驱动或硬件解码问题。请更新显卡驱动，或反馈具体格式与显卡型号。
+多为显卡驱动问题，请更新显卡驱动后重试。
 
 **会收集我的使用数据吗？**
-不会。软件不含联网、遥测与自动更新检查功能，偏好与播放进度只存在本机。
+不会。软件无联网、无遥测、无自动更新检查。
+
+**Does it collect any data?**
+No. The app has zero network access — no telemetry, no auto-update checks.
 
 **支持 macOS / Linux 吗？**
-不支持，仅提供 Windows x64 版本。
+不支持，仅提供 Windows x64。
 
-## 贡献
+## 贡献 Contributing
 
-欢迎提交 Issue 反馈问题或 PR 改进代码。提交内容即视为同意按本项目的 MIT 许可授权开发者使用与再分发，且提交者保证不侵犯第三方权利。
+欢迎提交 Issue 或 PR。提交内容视为同意按 MIT 许可授权使用与再分发。
 
-## 已知事项
+## 已知事项 Known Issues
 
-- 未签名，首次运行会触发 SmartScreen 提示（见上文）
-- Windows 10/11 对部分格式（如 `.mp4`、`.mkv`）的默认值有哈希保护，安装程序无法静默修改。若双击视频未用鸿鹄视频打开，请右键视频 → 打开方式 → 选择鸿鹄视频
-- 仅提供 Windows x64 版本
+- 未签名，首次运行触发 SmartScreen 提示（见上文）
+- 部分格式默认程序有哈希保护，需手动设置一次
+- 仅 Windows x64

@@ -31,6 +31,8 @@ svg { width: 18px; height: 18px; fill: currentColor; stroke: currentColor; strok
 }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
 .brand svg { stroke: none; }
+.brand-en { color: var(--muted); font-size: 9px; font-weight: 500; letter-spacing: 1px; opacity: .8; }
+.lang-btn { width: 34px !important; font-size: 11px; font-weight: 600; letter-spacing: .5px; }
 .version { color: var(--muted); font-size: 10px; font-weight: 400; margin-left: 2px; }
 .title-file { margin-left: 22px; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 45%; }
 .win-controls { margin-left: auto; height: 100%; display: flex; -webkit-app-region: no-drag; }

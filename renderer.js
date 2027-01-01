@@ -20,6 +20,52 @@ const state = {
 
 const settings = loadJSON('hhv:settings', { volume: 0.8, speed: 1 });
 
+/* ---------- 界面语言（跟随系统，可手动切换） ---------- */
+const I18N = {
+  zh: {
+    no_video: '未打开视频', open_video: '选择视频', empty_hint: '拖入视频文件，或点击打开',
+    drop_open: '松开以打开视频', playlist: '播放列表', clear: '清空', total: '共', files: '个文件',
+    remove: '移除',
+    minimize: '最小化', maximize: '最大化', close: '关闭',
+    prev: '上一个 (PageUp)', playpause: '播放/暂停 (空格)', next: '下一个 (PageDown)',
+    stop: '停止 (S)', mute: '静音 (M)', speed: '倍速', shot: '截图 (C)',
+    folder: '打开所在文件夹 (D)', list: '播放列表 (L)', full: '全屏 (F)',
+    no_format: '未找到支持的视频格式', added: (n) => `已添加 ${n} 个文件`,
+    resumed: '已恢复到上次播放位置', need_video: '请先打开视频', shot_saved: '截图已保存',
+    shot_fail: '截图失败：', folder_opened: '已打开所在文件夹',
+    app: '三羽视频'
+  },
+  en: {
+    no_video: 'No video opened', open_video: 'Open Video', empty_hint: 'Drop a video here, or click to open',
+    drop_open: 'Drop to open video', playlist: 'Playlist', clear: 'Clear', total: '', files: 'file(s)',
+    remove: 'Remove',
+    minimize: 'Minimize', maximize: 'Maximize', close: 'Close',
+    prev: 'Previous (PageUp)', playpause: 'Play/Pause (Space)', next: 'Next (PageDown)',
+    stop: 'Stop (S)', mute: 'Mute (M)', speed: 'Speed', shot: 'Screenshot (C)',
+    folder: 'Open Folder (D)', list: 'Playlist (L)', full: 'Fullscreen (F)',
+    no_format: 'No supported video format found', added: (n) => `${n} file(s) added`,
+    resumed: 'Resumed to last position', need_video: 'Open a video first', shot_saved: 'Screenshot saved',
+    shot_fail: 'Screenshot failed: ', folder_opened: 'Folder opened',
+    app: 'SANYU VIDEO'
+  }
+};
+let LANG = (settings.lang === 'zh' || settings.lang === 'en')
+  ? settings.lang
+  : ((navigator.language || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+function t(key, ...args) {
+  const v = (I18N[LANG] || I18N.zh)[key];
+  if (v === undefined) return key;
+  return typeof v === 'function' ? v(...args) : v;
+}
+function applyLang() {
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  const btn = $('btnLang');
+  if (btn) btn.textContent = LANG === 'zh' ? 'EN' : '中';
+  document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
+  if (current < 0) { $('titleFile').textContent = t('no_video'); document.title = t('app'); }
+}
+
 /* ---------- 工具 ---------- */
 function loadJSON(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; }
@@ -50,7 +96,7 @@ function renderList() {
     if (i === current) li.classList.add('active');
     li.innerHTML = `<span class="idx">${String(i + 1).padStart(2, '0')}</span>
       <span class="name" title="${item.path.replace(/"/g, '&quot;')}">${item.name}</span>
-      <span class="del" title="移除">×</span>`;
+      <span class="del" title="${t('remove')}">×</span>`;
     li.onclick = () => playAt(i);
     li.querySelector('.del').onclick = (e) => {
       e.stopPropagation();
@@ -70,8 +116,8 @@ function resetUI() {
   api2.videoVisibility(false);
   stage.classList.remove('has-video');
   $('emptyState').classList.remove('hidden');
-  $('titleFile').textContent = '未打开视频';
-  document.title = '鸿鹄视频';
+  $('titleFile').textContent = t('no_video');
+  document.title = t('app');
   $('durTime').textContent = '00:00';
   $('curTime').textContent = '00:00';
   seek.value = 0;
@@ -79,12 +125,12 @@ function resetUI() {
 
 async function addFiles(paths, autoplay = true) {
   const valid = paths.filter(p => EXTS.test(p));
-  if (!valid.length) { toast('未找到支持的视频格式'); return; }
+  if (!valid.length) { toast(t('no_format')); return; }
   const startAt = playlist.length;
   valid.forEach(p => playlist.push({ path: p, name: nameOf(p) }));
   renderList();
   if (autoplay) await playAt(startAt);
-  else toast(`已添加 ${valid.length} 个文件`);
+  else toast(t('added', valid.length));
 }
 
 async function playAt(i) {
@@ -95,7 +141,7 @@ async function playAt(i) {
   stage.classList.add('has-video');
   $('emptyState').classList.add('hidden');
   $('titleFile').textContent = item.name;
-  document.title = item.name + ' - 鸿鹄视频';
+  document.title = item.name + ' - ' + t('app');
   renderList();
   // 恢复上次位置
   const saved = parseFloat(localStorage.getItem('hhv:pos:' + item.path) || '0');
@@ -111,7 +157,7 @@ async function playAt(i) {
   }, 800);
   if (saved > 5) {
     await cmd(['seek', saved, 'absolute']);
-    toast('已恢复到上次播放位置');
+    toast(t('resumed'));
   }
   await cmd(['set_property', 'volume', Math.round(settings.volume * 100)]);
   await cmd(['set_property', 'speed', settings.speed || 1]);
@@ -158,20 +204,20 @@ async function toggleFullscreen() {
   api2.win('fullscreen');
 }
 async function screenshot() {
-  if (current < 0) { toast('请先打开视频'); return; }
+  if (current < 0) { toast(t('need_video')); return; }
   try {
     const ok = await api2.mpvScreenshot();
-    if (ok) toast('截图已保存');
-  } catch (e) { toast('截图失败：' + e.message); }
+    if (ok) toast(t('shot_saved'));
+  } catch (e) { toast(t('shot_fail') + e.message); }
 }
 async function openFiles() {
   const paths = await api2.openFiles();
   if (paths && paths.length) await addFiles(paths, true);
 }
 function openCurrentFolder() {
-  if (current < 0) { toast('请先打开视频'); return; }
+  if (current < 0) { toast(t('need_video')); return; }
   api2.openFolder(playlist[current].path);
-  toast('已打开所在文件夹');
+  toast(t('folder_opened'));
 }
 function togglePlaylist() {
   const pl = $('playlist');
@@ -201,6 +247,15 @@ $('btnClearList').onclick = () => {
 $('btnMin').onclick = () => api2.win('minimize');
 $('btnMax').onclick = () => api2.win('maximize');
 $('btnClose').onclick = () => api2.win('close');
+
+// 语言切换：保存偏好并通知主进程（对话框标题同步切换）
+$('btnLang').onclick = () => {
+  LANG = LANG === 'zh' ? 'en' : 'zh';
+  settings.lang = LANG;
+  localStorage.setItem('hhv:settings', JSON.stringify(settings));
+  api2.setLanguage(LANG);
+  applyLang();
+};
 
 volume.oninput = () => setVolume(parseFloat(volume.value));
 seek.oninput = () => {
@@ -295,7 +350,7 @@ api2.onFileLoaded((p) => {
   stage.classList.add('has-video');
   $('emptyState').classList.add('hidden');
   $('titleFile').textContent = nameOf(p);
-  document.title = nameOf(p) + ' - 鸿鹄视频';
+  document.title = nameOf(p) + ' - ' + t('app');
   renderList();
   setTimeout(pollState, 800);
 });
@@ -366,6 +421,8 @@ async function pollState() {
 setInterval(pollState, 400);
 
 // 初始化
+api2.setLanguage(LANG);   // 主进程对话框标题与渲染层语言保持一致
+applyLang();
 api2.ready();
 api2.getVersion().then((v) => {
   const el = $('appVersion');

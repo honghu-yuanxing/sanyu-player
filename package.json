@@ -1,16 +1,16 @@
 {
-  "name": "honghu-video",
-  "version": "1.0.5",
-  "description": "鸿鹄视频 - 本地视频播放器",
+  "name": "sanyu-video",
+  "version": "1.0.6",
+  "description": "三羽视频 SANYU VIDEO - 本地视频播放器 A lightweight local video player for Windows",
   "main": "main.js",
   "license": "MIT",
-  "homepage": "https://github.com/honghu-yuanxing/honghu-video#readme",
+  "homepage": "https://github.com/honghu-yuanxing/sanyu-video#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/honghu-yuanxing/honghu-video.git"
+    "url": "git+https://github.com/honghu-yuanxing/sanyu-video.git"
   },
   "bugs": {
-    "url": "https://github.com/honghu-yuanxing/honghu-video/issues"
+    "url": "https://github.com/honghu-yuanxing/sanyu-video/issues"
   },
   "keywords": [
     "video-player",
@@ -23,14 +23,14 @@
     "start": "electron .",
     "dist": "electron-builder --win nsis"
   },
-  "author": "鸿鹄视频",
+  "author": "三羽视频 SANYU VIDEO",
   "devDependencies": {
     "electron": "^45.7.0",
     "electron-builder": "^25.1.8"
   },
   "build": {
-    "appId": "com.honghu.video",
-    "productName": "鸿鹄视频",
+    "appId": "com.sanyu.video",
+    "productName": "三羽视频",
     "asar": false,
     "electronDist": "node_modules/electron/dist",
     "directories": {
@@ -98,8 +98,8 @@
           "dat",
           "asf"
         ],
-        "name": "HonghuVideo.Video",
-        "description": "视频文件",
+        "name": "SanyuVideo.Video",
+        "description": "视频文件 Video File",
         "icon": "app-icon-v4.ico",
         "role": "Viewer"
       }
@@ -110,10 +110,10 @@
       "allowElevation": true,
       "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
-      "shortcutName": "鸿鹄视频",
+      "shortcutName": "三羽视频",
       "runAfterFinish": true,
       "deleteAppDataOnUninstall": true,
-      "artifactName": "鸿鹄视频-安装包-${version}.exe"
+      "artifactName": "三羽视频-安装包-${version}.exe"
     }
   }
 }

@@ -13,8 +13,8 @@ app.disableHardwareAcceleration();
 
 const VIDEO_EXT = ['mp4', 'mkv', 'avi', 'mov', 'flv', 'wmv', 'webm', 'm4v', 'ts', 'm2ts', 'rmvb', 'rm', 'mpg', 'mpeg', '3gp', 'vob', 'dat', 'asf'];
 
-// 简易文件日志：打包后没有控制台，出问题时可直接看 %TEMP%\honghu-debug.log
-const LOGF = path.join(require('os').tmpdir(), 'honghu-debug.log');
+// 简易文件日志：打包后没有控制台，出问题时可直接看 %TEMP%\sanyu-debug.log
+const LOGF = path.join(require('os').tmpdir(), 'sanyu-debug.log');
 function dbg(...a) {
   try { fs.appendFileSync(LOGF, `${new Date().toISOString()} ${a.map(x => (x && x.stack) || String(x)).join(' ')}\n`); } catch {}
 }
@@ -161,7 +161,7 @@ function startMpv() {
 }
 
 app.whenReady().then(() => {
-  if (process.platform === 'win32') app.setAppUserModelId('com.honghu.video');
+  if (process.platform === 'win32') app.setAppUserModelId('com.sanyu.video');
   createWindow();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
@@ -202,13 +202,30 @@ if (!gotLock) {
 const startFile = process.argv.slice(1).find((a) => VIDEO_EXT.includes(path.extname(a).slice(1).toLowerCase()));
 if (startFile) pendingFile = startFile;
 
+/* ---------- 界面语言（主进程侧：对话框标题/过滤器） ---------- */
+// 默认跟随系统语言；渲染层可经 IPC 覆盖（手动切换）
+const I18N_MAIN = {
+  zh: {
+    openTitle: '打开视频', videoFiles: '视频文件', allFiles: '所有文件',
+    saveTitle: '保存截图', pngFiles: 'PNG 图片', screenshot: '截图.png'
+  },
+  en: {
+    openTitle: 'Open Video', videoFiles: 'Video Files', allFiles: 'All Files',
+    saveTitle: 'Save Screenshot', pngFiles: 'PNG Image', screenshot: 'screenshot.png'
+  }
+};
+let mainLang = String(app.getLocale() || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+const t = (k) => (I18N_MAIN[mainLang] || I18N_MAIN.en)[k];
+
 /* ---------- IPC ---------- */
 ipcMain.handle('app-version', () => app.getVersion());
+ipcMain.handle('app-locale', () => mainLang);
+ipcMain.on('set-language', (_e, lang) => { if (lang === 'zh' || lang === 'en') mainLang = lang; });
 
 ipcMain.handle('open-file-dialog', async () => {
   const res = await dialog.showOpenDialog(win, {
-    title: '打开视频',
-    filters: [{ name: '视频文件', extensions: VIDEO_EXT }, { name: '所有文件', extensions: ['*'] }],
+    title: t('openTitle'),
+    filters: [{ name: t('videoFiles'), extensions: VIDEO_EXT }, { name: t('allFiles'), extensions: ['*'] }],
     properties: ['openFile', 'multiSelections']
   });
   return res.canceled ? [] : res.filePaths;
@@ -216,9 +233,9 @@ ipcMain.handle('open-file-dialog', async () => {
 
 ipcMain.handle('save-image', async (_e, dataUrl, defaultName) => {
   const res = await dialog.showSaveDialog(win, {
-    title: '保存截图',
-    defaultPath: defaultName || '截图.png',
-    filters: [{ name: 'PNG 图片', extensions: ['png'] }]
+    title: t('saveTitle'),
+    defaultPath: defaultName || t('screenshot'),
+    filters: [{ name: t('pngFiles'), extensions: ['png'] }]
   });
   if (res.canceled) return false;
   fs.writeFileSync(res.filePath, Buffer.from(dataUrl.split(',')[1], 'base64'));
@@ -228,9 +245,9 @@ ipcMain.handle('save-image', async (_e, dataUrl, defaultName) => {
 ipcMain.handle('save-mpv-screenshot', async () => {
   if (!mpv || !mpv.ready) return false;
   const res = await dialog.showSaveDialog(win, {
-    title: '保存截图',
-    defaultPath: '截图.png',
-    filters: [{ name: 'PNG 图片', extensions: ['png'] }]
+    title: t('saveTitle'),
+    defaultPath: t('screenshot'),
+    filters: [{ name: t('pngFiles'), extensions: ['png'] }]
   });
   if (res.canceled) return false;
   await mpv.command(['screenshot-to-file', res.filePath, 'video']);

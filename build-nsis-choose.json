@@ -1,6 +1,6 @@
 {
-  "appId": "com.honghu.video",
-  "productName": "鸿鹄视频",
+  "appId": "com.sanyu.video",
+  "productName": "三羽视频",
   "asar": false,
   "electronDist": "node_modules/electron/dist",
   "directories": {
@@ -68,8 +68,8 @@
         "dat",
         "asf"
       ],
-      "name": "HonghuVideo.Video",
-      "description": "视频文件",
+      "name": "SanyuVideo.Video",
+      "description": "视频文件 Video File",
       "icon": "app-icon-v4.ico",
       "role": "Viewer"
     }
@@ -81,11 +81,11 @@
     "allowToChangeInstallationDirectory": true,
     "createDesktopShortcut": "always",
     "createStartMenuShortcut": true,
-    "shortcutName": "鸿鹄视频",
+    "shortcutName": "三羽视频",
     "runAfterFinish": true,
     "deleteAppDataOnUninstall": true,
     "installerIcon": "app-icon-v4.ico",
     "uninstallerIcon": "app-icon-v4.ico",
-    "artifactName": "鸿鹄视频-自选目录版-${version}.exe"
+    "artifactName": "三羽视频-自选目录版-${version}.exe"
   }
 }
