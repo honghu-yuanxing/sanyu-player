@@ -99,7 +99,7 @@
           "asf"
         ],
         "name": "SanyuPlayer.Video",
-        "description": "视频文件 Video File",
+        "description": "视频文件",
         "icon": "app-icon-v4.ico",
         "role": "Viewer"
       }
