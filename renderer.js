@@ -15,7 +15,7 @@ let toastTimer = null;
 
 // mpv 状态镜像
 const state = {
-  time: 0, duration: 0, pause: true, volume: 0.8, speed: 1, muted: false, path: ''
+  time: 0, duration: 0, pause: true, volume: 0.5, speed: 1, muted: false, path: ''
 };
 
 const settings = loadJSON('hhv:settings', { volume: 0.5, speed: 1 });
@@ -644,13 +644,18 @@ api2.getVersion().then((v) => {
   const el = $('appVersion');
   if (el && v) el.textContent = 'v' + v;
 }).catch(() => {});
-// 旧版音量映射迁移：v1.0.6及以前 滑块100%=原声；现在50%=原声
-if (settings.volume !== undefined && !settings.volV2) {
-  settings.volume = Math.min(1, settings.volume / 2);
-  settings.volV2 = true;
+// 音量：滑块位置 0-100 就是显示百分比，50% = 原声（mpv 100）
+// v3：撤销 v2 错误的 ÷2 缩放（它把 50% 变成了 25%）
+if (!settings.volV3) {
+  if (settings.volV2 && typeof settings.volume === 'number') {
+    settings.volume = Math.min(1, settings.volume * 2);
+  }
+  settings.volV3 = true;
   localStorage.setItem('hhv:settings', JSON.stringify(settings));
 }
-volume.value = settings.volume ?? 0.5;
-$('volLabel').textContent = Math.round((settings.volume ?? 0.8) * 100);
+if (typeof settings.volume !== 'number' || isNaN(settings.volume)) settings.volume = 0.5;
+settings.volume = Math.max(0, Math.min(1, settings.volume));
+volume.value = settings.volume;
+$('volLabel').textContent = Math.round(settings.volume * 100);
 $('speedLabel').textContent = (settings.speed || 1).toFixed(2).replace(/0$/, '') + 'x';
 setTimeout(pollState, 1500);

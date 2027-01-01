@@ -31,6 +31,7 @@ svg { width: 18px; height: 18px; fill: currentColor; stroke: currentColor; strok
 }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
 .brand svg { stroke: none; }
+.brand-logo { width: 20px; height: 20px; object-fit: contain; flex: 0 0 auto; border-radius: 4px; }
 .brand-en { color: var(--muted); font-size: 9px; font-weight: 500; letter-spacing: 1px; opacity: .8; }
 .lang-wrap { position: relative; height: 100%; -webkit-app-region: no-drag; }
 .lang-btn { width: auto !important; padding: 0 12px; font-size: 11px; font-weight: 600; letter-spacing: .5px; white-space: nowrap; }
