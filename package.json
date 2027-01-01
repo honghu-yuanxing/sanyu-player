@@ -1,16 +1,16 @@
 {
   "name": "sanyu-player",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "description": "三羽播放器 SANYU PLAYER",
   "main": "main.js",
   "license": "MIT",
-  "homepage": "https://github.com/honghu-yuanxing/sanyu-video#readme",
+  "homepage": "https://github.com/honghu-yuanxing/sanyu-player#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/honghu-yuanxing/sanyu-video.git"
+    "url": "git+https://github.com/honghu-yuanxing/sanyu-player.git"
   },
   "bugs": {
-    "url": "https://github.com/honghu-yuanxing/sanyu-video/issues"
+    "url": "https://github.com/honghu-yuanxing/sanyu-player/issues"
   },
   "keywords": [
     "video-player",

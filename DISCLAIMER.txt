@@ -163,7 +163,7 @@ SANYU PLAYER - Disclaimer and Terms of Use
 ================================================================
 
 问题反馈、源码索取、侵权投诉：
-https://github.com/honghu-yuanxing/sanyu-video/issues
+https://github.com/honghu-yuanxing/sanyu-player/issues
 
 如权利人认为本软件或其分发内容侵犯其合法权益，请通过上述渠道提供权利
 证明与具体说明，开发者将在核实后及时处理。

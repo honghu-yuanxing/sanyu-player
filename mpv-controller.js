@@ -16,6 +16,7 @@ class MpvController {
     this.pending = new Map();
     this.buf = '';
     this.onEvent = null;
+    this.onExit = null;   // 进程意外退出时的回调（主进程用来自动恢复）
     this.ready = false;
   }
 
@@ -36,6 +37,8 @@ class MpvController {
       '--input-ipc-server=' + this.ipcPath,
       '--no-config',
       '--volume-max=200',      // 音量滑块50%=原声，最高2倍
+      '--input-default-bindings=no',  // 禁用 mpv 内置快捷键（否则空格/c/q 等会被 mpv 自己处理）
+      '--input-vo-keyboard=no',       // 视频窗口不接收键盘，按键统一交给界面
       '--msg-level=all=error',
       '--osc=no',              // 关闭 mpv 自带控制栏，用我们的界面
       '--border=no',
@@ -57,6 +60,7 @@ class MpvController {
       this.proc = null;
       this.socket = null;
       this.cleanup();
+      if (this.onExit) { const cb = this.onExit; this.onExit = null; cb(code); }
     });
 
     this.connectIPC();
@@ -149,6 +153,7 @@ class MpvController {
   destroy() {
     this.ready = false;
     this.onEvent = null;
+    this.onExit = null;
     try { if (this.socket) this.socket.destroy(); } catch {}
     try { if (this.proc) this.proc.kill(); } catch {}
     this.socket = null;

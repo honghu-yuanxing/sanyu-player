@@ -2,7 +2,7 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey)
-![Version](https://img.shields.io/badge/version-1.0.15-green)
+![Version](https://img.shields.io/badge/version-1.0.16-green)
 
 三根羽毛，一个播放器。基于 Electron + mpv 的本地视频播放器：拖入即播、15 种语言界面（自动跟随系统）、18 种格式文件关联、绝不联网。
 
@@ -14,7 +14,7 @@
 
 ## Download | 下载
 
-到 [Releases](../../releases) 下载最新版 `SanyuPlayer-Setup-x.x.x.exe`：
+到 [Releases](../../releases) 下载最新版 `三羽播放器-安装包-x.x.x.exe`：
 
 - 安装包只有一个版本：默认安装到 `%LOCALAPPDATA%\Programs\sanyu-player`，安装时可点「浏览/更改目录」换到其他盘或文件夹
 - 无需管理员权限、无需预装 Python；安装自动创建桌面快捷方式，安装目录附 `DISCLAIMER.txt`（使用条款）与许可证全文
@@ -114,7 +114,7 @@ npm run dist
 [mpv 官方仓库](https://github.com/mpv-player/mpv) 及 <https://mpv.io/> 的构建说明。
 
 依据 GPL v2 第 3 条，开发者承诺：**自本二进制分发之日起三年内，任何第三方
-均可通过 [Issues](https://github.com/honghu-yuanxing/sanyu-video/issues)
+均可通过 [Issues](https://github.com/honghu-yuanxing/sanyu-player/issues)
 向开发者索取对应版本的完整源码及构建脚本**。如需自行编译替代二进制，
 替换 `vendor/mpv/` 下的文件后重新打包即可。
 

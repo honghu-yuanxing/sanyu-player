@@ -19,6 +19,43 @@ const state = {
 };
 
 const settings = loadJSON('hhv:settings', { volume: 0.5, speed: 1 });
+// 续播位置：每个视频一条，最多保留最近 100 条，超出时清掉最旧的
+const POS_PREFIX = 'hhv:pos:';
+const POS_MAX = 100;
+function savePos(path, t) {
+  if (!path) return;
+  try {
+    localStorage.setItem(POS_PREFIX + path, String(t));
+    let order = JSON.parse(localStorage.getItem('hhv:posOrder') || '[]');
+    if (!Array.isArray(order)) order = [];
+    order = order.filter(p => p !== path);
+    order.push(path);
+    while (order.length > POS_MAX) {
+      const old = order.shift();
+      if (old && old !== path) localStorage.removeItem(POS_PREFIX + old);
+    }
+    localStorage.setItem('hhv:posOrder', JSON.stringify(order));
+  } catch {}
+}
+function prunePositions() {
+  try {
+    let order = JSON.parse(localStorage.getItem('hhv:posOrder') || '[]');
+    if (!Array.isArray(order)) order = [];
+    const all = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(POS_PREFIX)) all.push(k.slice(POS_PREFIX.length));
+    }
+    order = order.filter(p => all.includes(p));
+    for (const p of all) if (!order.includes(p)) order.push(p);
+    while (order.length > POS_MAX) {
+      const old = order.shift();
+      localStorage.removeItem(POS_PREFIX + old);
+    }
+    localStorage.setItem('hhv:posOrder', JSON.stringify(order));
+  } catch {}
+}
+prunePositions();
 
 /* ---------- 界面语言（跟随系统，可手动切换） ---------- */
 const I18N = {
@@ -502,11 +539,11 @@ window.addEventListener('drop', (e) => {
   addFiles(files.map(f => api2.getPathForFile(f)), true);
 });
 
-// 快捷键
-document.addEventListener('keydown', (e) => {
-  if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-  switch (e.key) {
-    case ' ': e.preventDefault(); togglePlay(); break;
+// 快捷键：界面自己的键盘事件 与 容器窗口转发来的按键 共用同一处理
+function handleKey(key, e) {
+  if (e && e.ctrlKey || e && e.altKey || e && e.metaKey) return;
+  switch (key) {
+    case ' ': if (e) e.preventDefault(); togglePlay(); break;
     case 'ArrowLeft': cmd(['seek', -5, 'relative']); break;
     case 'ArrowRight': cmd(['seek', 5, 'relative']); break;
     case 'ArrowUp': setVolume(state.volume + 0.05); break;
@@ -514,7 +551,7 @@ document.addEventListener('keydown', (e) => {
     case 'PageUp': step(-1); break;
     case 'PageDown': step(1); break;
     case 'f': case 'F': toggleFullscreen(); break;
-    case 'Escape': if (isFullscreen()) { e.preventDefault(); toggleFullscreen(); } break;
+    case 'Escape': if (isFullscreen()) { if (e) e.preventDefault(); toggleFullscreen(); } break;
     case 'm': case 'M': toggleMute(); break;
     case 's': case 'S': stop(); break;
     case 'c': case 'C': screenshot(); break;
@@ -522,6 +559,16 @@ document.addEventListener('keydown', (e) => {
     case 'l': case 'L': togglePlaylist(); break;
     case 'o': case 'O': openFiles(); break;
   }
+}
+document.addEventListener('keydown', (e) => {
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  handleKey(e.key, e);
+});
+api2.onHelperKey((k) => handleKey(k));
+// mpv/helper 异常退出后已自动恢复：重设音量与倍速
+api2.onMpvRestarted(() => {
+  cmd(['set_property', 'volume', Math.round(settings.volume * 200)]);
+  cmd(['set_property', 'speed', settings.speed || 1]);
 });
 
 /* ---------- mpv 事件 ---------- */
@@ -536,7 +583,7 @@ api2.onMpvEvent((msg) => {
     }
     // 定期保存进度
     if (current >= 0 && Math.floor(state.time) % 10 === 0) {
-      localStorage.setItem('hhv:pos:' + playlist[current].path, String(state.time));
+      savePos(playlist[current].path, state.time);
     }
   } else if (name === 'duration') {
     state.duration = data || 0;
@@ -547,7 +594,7 @@ api2.onMpvEvent((msg) => {
       ? '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8V4z"/></svg>'
       : '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
     if (!state.pause && current >= 0) {
-      localStorage.setItem('hhv:pos:' + playlist[current].path, String(state.time));
+      savePos(playlist[current].path, state.time);
     }
   } else if (name === 'volume') {
     if (typeof data === 'number') { state.volume = Math.min(1, data / 200); }

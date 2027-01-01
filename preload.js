@@ -25,5 +25,7 @@ contextBridge.exposeInMainWorld('bridge', {
   onMpvEvent: (cb) => ipcRenderer.on('mpv-event', (_e, msg) => cb(msg)),
   onWindowState: (cb) => ipcRenderer.on('window-state', (_e, state) => cb(state)),
   showLangMenu: (order, labels, current, x, y) => ipcRenderer.invoke('show-lang-menu', order, labels, current, x, y),
-  onLangChosen: (cb) => ipcRenderer.on('lang-chosen', (_e, code) => cb(code))
+  onLangChosen: (cb) => ipcRenderer.on('lang-chosen', (_e, code) => cb(code)),
+  onHelperKey: (cb) => ipcRenderer.on('helper-key', (_e, key) => cb(key)),
+  onMpvRestarted: (cb) => ipcRenderer.on('mpv-restarted', () => cb())
 });

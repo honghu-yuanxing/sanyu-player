@@ -74,6 +74,11 @@ u.SetWindowLongW.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_long]
 u.MoveWindow.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_int,
                          ctypes.c_int, ctypes.c_int, wintypes.BOOL]
 u.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+u.GetForegroundWindow.restype = wintypes.HWND
+u.GetAncestor.restype = wintypes.HWND
+u.GetAncestor.argtypes = [wintypes.HWND, wintypes.UINT]
+u.GetKeyState.restype = ctypes.c_short
+u.GetKeyState.argtypes = [ctypes.c_int]
 u.DefWindowProcW.restype = ctypes.c_ssize_t
 u.DefWindowProcW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
 
@@ -107,6 +112,30 @@ def wndproc(hwnd, msg, wparam, lparam):
         except Exception:
             pass
         return 0
+    if msg == 0x0021:  # WM_MOUSEACTIVATE：点击视频时不要把焦点从界面抢走，保证快捷键仍由界面处理
+        try:
+            top = u.GetAncestor(hwnd, 2)  # GA_ROOT
+            if top and u.GetForegroundWindow() == top:
+                return 3  # MA_NOACTIVATE
+        except Exception:
+            pass
+        return u.DefWindowProcW(hwnd, msg, wparam, lparam)
+    if msg in (0x0100, 0x0104):  # WM_KEYDOWN / WM_SYSKEYDOWN：容器若拿到焦点，把按键转发给主进程
+        try:
+            if (u.GetKeyState(0x11) & 0x8000) or (u.GetKeyState(0x12) & 0x8000):
+                return u.DefWindowProcW(hwnd, msg, wparam, lparam)  # 带 Ctrl/Alt 的组合键交回系统
+            vk = wparam
+            tok = {0x20: "SPACE", 0x25: "LEFT", 0x26: "UP", 0x27: "RIGHT", 0x28: "DOWN",
+                   0x21: "PRIOR", 0x22: "NEXT", 0x1B: "ESC"}.get(vk)
+            if tok is None and 0x41 <= vk <= 0x5A:
+                tok = chr(vk)
+            if tok:
+                sys.stdout.write("KEY %s\n" % tok)
+                sys.stdout.flush()
+                return 0
+        except Exception:
+            pass
+        return u.DefWindowProcW(hwnd, msg, wparam, lparam)
     if msg == 0x0014:  # WM_ERASEBKGND：避免白底闪烁
         return 1
     if msg == 0x0002:  # WM_DESTROY

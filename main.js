@@ -38,6 +38,41 @@ let win = null;
 let pendingFile = null;
 let mpv = null;
 let containerHelper = null;   // 常驻 win-helper 进程，持有视频容器子窗口
+let quitting = false;         // 正在退出程序（此时不要自动恢复）
+let lastFile = null;          // 最近加载的文件，mpv/helper 异常退出后用于自动恢复
+let restartTimer = null;
+let restartTimes = 0;
+let restartWindowStart = 0;
+let tearingDown = false;      // 正在主动销毁旧的 mpv/helper（此时触发 exit 不算崩溃）
+let justRecovered = false;    // 本次启动是自动恢复，就绪后通知界面重设音量/倍速
+const KEY_MAP = { SPACE: ' ', LEFT: 'ArrowLeft', UP: 'ArrowUp', RIGHT: 'ArrowRight', DOWN: 'ArrowDown', PRIOR: 'PageUp', NEXT: 'PageDown', ESC: 'Escape' };
+
+// 主动停掉当前 mpv 与 helper（不触发自动恢复）
+function teardownPlayers() {
+  tearingDown = true;
+  const m = mpv; mpv = null;
+  if (m) { try { m.destroy(); } catch {} }
+  const h = containerHelper; containerHelper = null;
+  if (h) { try { h.stdin.write('quit\n'); } catch {} try { h.kill(); } catch {} }
+  setTimeout(() => { tearingDown = false; }, 400);
+}
+
+// mpv 或 helper 意外退出后自动重建（1 分钟内最多 5 次，避免死循环）
+function scheduleRestart(reason) {
+  if (quitting || tearingDown || restartTimer) return;
+  const now = Date.now();
+  if (now - restartWindowStart > 60000) { restartWindowStart = now; restartTimes = 0; }
+  if (++restartTimes > 5) { dbg('auto-restart: 次数超限，放弃', reason); return; }
+  dbg('auto-restart: 计划重启', reason, '第', restartTimes, '次');
+  restartTimer = setTimeout(() => {
+    restartTimer = null;
+    if (quitting || !win || win.isDestroyed()) return;
+    teardownPlayers();
+    if (lastFile) pendingFile = lastFile;
+    justRecovered = true;
+    startMpv();
+  }, 1200);
+}
 
 function createWindow() {
   const { width, height } = screen.getPrimaryDisplay().workAreaSize;
@@ -53,9 +88,7 @@ function createWindow() {
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
-      nodeIntegration: false,
-      webSecurity: false,
-      allowRunningInsecureContent: true
+      nodeIntegration: false
     }
   });
 
@@ -127,17 +160,22 @@ function startMpv() {
   const helperCmd = useExe ? helperExe : 'python';
   const helperArgs = useExe ? [] : [helperPy];
   dbg('startMpv: useExe=', useExe, 'cmd=', helperCmd, 'existsPy=', fs.existsSync(helperPy));
-  containerHelper = spawn(helperCmd, helperArgs.concat(['serve', parentHwnd,
+  const helper = spawn(helperCmd, helperArgs.concat(['serve', parentHwnd,
     String(gx), String(gy), String(gw), String(gh)]), { windowsHide: true });
-  dbg('startMpv: spawned pid=', containerHelper.pid);
-  containerHelper.on('error', (e) => dbg('helper spawn error:', e));
-  containerHelper.stdout.on('close', () => dbg('helper stdout closed, exitCode=', containerHelper && containerHelper.exitCode));
-  containerHelper.stderr.on('data', d => console.log('[HELPER]', d.toString().trim()));
-  containerHelper.on('exit', () => { containerHelper = null; });
+  containerHelper = helper;
+  dbg('startMpv: spawned pid=', helper.pid);
+  helper.on('error', (e) => dbg('helper spawn error:', e));
+  helper.stdout.on('close', () => dbg('helper stdout closed, exitCode=', helper.exitCode));
+  helper.stderr.on('data', d => console.log('[HELPER]', d.toString().trim()));
+  helper.on('exit', (code) => {
+    dbg('helper exit code=', code);
+    if (containerHelper === helper) containerHelper = null;
+    if (!quitting && !tearingDown) scheduleRestart('helper exit ' + code);
+  });
 
   let started = false;
   let outBuf = '';
-  containerHelper.stdout.on('data', (d) => {
+  helper.stdout.on('data', (d) => {
     outBuf += d.toString();
     let idx;
     while ((idx = outBuf.indexOf('\n')) >= 0) {
@@ -149,6 +187,13 @@ function startMpv() {
       } else if (line === 'CLICK') {
         // 点击视频画面 = 播放/暂停（mpv 原生窗口不转发鼠标，只能在容器层捕获）
         if (mpv && mpv.ready) mpv.command(['cycle', 'pause']);
+        // 点完把键盘焦点还给界面，保证快捷键始终可用
+        try { if (win && !win.isDestroyed()) win.webContents.focus(); } catch {}
+      } else if (line.startsWith('KEY ')) {
+        // 容器若拿到了键盘焦点，把按键转发给界面走同一套快捷键
+        const tok = line.slice(4).trim();
+        const key = KEY_MAP[tok] || (/^[A-Z]$/.test(tok) ? tok.toLowerCase() : null);
+        if (key && win && !win.isDestroyed()) win.webContents.send('helper-key', key);
       }
     }
   });
@@ -165,6 +210,10 @@ function startMpv() {
       }
       try { win.webContents.send('mpv-event', msg); } catch {}
     };
+    mpv.onExit = (code) => {
+      dbg('mpv exit code=', code);
+      if (!quitting && !tearingDown) scheduleRestart('mpv exit ' + code);
+    };
     mpv.start(containerHwnd);
 
     // 3) 连接后加载启动文件并订阅属性
@@ -174,6 +223,7 @@ function startMpv() {
         console.log('[MPV] auto-load startup file:', pendingFile);
         const f = pendingFile;
         pendingFile = null;
+        lastFile = f;
         await mpv.command(['loadfile', f, 'replace']);
         setContainerVisible(true);
         if (win) win.webContents.send('file-loaded', f);
@@ -181,6 +231,10 @@ function startMpv() {
       ['time-pos', 'duration', 'pause', 'volume', 'speed'].forEach((p, idx) => {
         mpv.command(['observe_property', 100 + idx, p]);
       });
+      if (justRecovered) {
+        justRecovered = false;
+        try { if (win) win.webContents.send('mpv-restarted'); } catch {}
+      }
     };
     init();
     setTimeout(syncGeometry, 500);
@@ -195,11 +249,18 @@ function quitHelper() {
   }
 }
 app.on('window-all-closed', () => {
+  quitting = true;
+  if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; }
   if (mpv) mpv.destroy();
   quitHelper();
   if (process.platform !== 'darwin') app.quit();
 });
-app.on('before-quit', () => { if (mpv) mpv.destroy(); quitHelper(); });
+app.on('before-quit', () => {
+  quitting = true;
+  if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; }
+  if (mpv) mpv.destroy();
+  quitHelper();
+});
 
 // 单实例：必须在 ready 之前申请锁，第二个实例直接退出并把文件交给已有窗口
 const gotLock = app.requestSingleInstanceLock();
@@ -395,6 +456,7 @@ ipcMain.handle('mpv-command', async (_e, cmd) => {
 // 批量加载：第一个 replace，后续 append
 ipcMain.handle('mpv-load', async (_e, files) => {
   if (!mpv || !mpv.ready) return { error: 'mpv not ready' };
+  if (files && files[0]) lastFile = files[0];
   for (let i = 0; i < files.length; i++) {
     await mpv.command(['loadfile', files[i], i === 0 ? 'replace' : 'append']);
   }
