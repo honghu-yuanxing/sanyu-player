@@ -1,6 +1,6 @@
 {
   "name": "sanyu-player",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "description": "三羽播放器 SANYU PLAYER",
   "main": "main.js",
   "license": "MIT",

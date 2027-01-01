@@ -23,5 +23,7 @@ contextBridge.exposeInMainWorld('bridge', {
   onOpenFile: (cb) => ipcRenderer.on('open-file', (_e, file) => cb(file)),
   onFileLoaded: (cb) => ipcRenderer.on('file-loaded', (_e, file) => cb(file)),
   onMpvEvent: (cb) => ipcRenderer.on('mpv-event', (_e, msg) => cb(msg)),
-  onWindowState: (cb) => ipcRenderer.on('window-state', (_e, state) => cb(state))
+  onWindowState: (cb) => ipcRenderer.on('window-state', (_e, state) => cb(state)),
+  showLangMenu: (order, labels, current, x, y) => ipcRenderer.invoke('show-lang-menu', order, labels, current, x, y),
+  onLangChosen: (cb) => ipcRenderer.on('lang-chosen', (_e, code) => cb(code))
 });

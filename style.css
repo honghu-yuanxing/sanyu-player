@@ -35,21 +35,6 @@ svg { width: 18px; height: 18px; fill: currentColor; stroke: currentColor; strok
 .brand-en { color: var(--muted); font-size: 9px; font-weight: 500; letter-spacing: 1px; opacity: .8; }
 .lang-wrap { position: relative; height: 100%; -webkit-app-region: no-drag; }
 .lang-btn { width: auto !important; padding: 0 12px; font-size: 11px; font-weight: 600; letter-spacing: .5px; white-space: nowrap; }
-.lang-menu {
-  position: absolute; right: 0; top: 100%; min-width: 160px; max-height: 70vh; overflow-y: auto;
-  background: #1a1f2e; border: 1px solid #2c3446; border-radius: 8px; padding: 6px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.45); z-index: 999;
-  -webkit-app-region: no-drag;   /* 菜单伸进标题栏拖拽区，不声明会导致点击被当成拖动窗口而失效 */
-}
-.lang-menu.hidden { display: none; }
-.lang-menu .lang-item {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 7px 12px; border-radius: 6px; font-size: 12px; color: #c8cfdd; cursor: pointer; white-space: nowrap;
-}
-.lang-menu .lang-item:hover { background: #232838; color: #fff; }
-.lang-menu .lang-item.active { color: #6ea8fe; font-weight: 600; }
-.lang-menu .lang-item .check { visibility: hidden; }
-.lang-menu .lang-item.active .check { visibility: visible; }
 .version { color: var(--muted); font-size: 10px; font-weight: 400; margin-left: 2px; }
 .title-file { margin-left: 22px; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 45%; }
 .win-controls { margin-left: auto; height: 100%; display: flex; -webkit-app-region: no-drag; }

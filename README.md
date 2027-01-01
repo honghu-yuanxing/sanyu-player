@@ -2,7 +2,7 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey)
-![Version](https://img.shields.io/badge/version-1.0.14-green)
+![Version](https://img.shields.io/badge/version-1.0.15-green)
 
 三根羽毛，一个播放器。基于 Electron + mpv 的本地视频播放器：拖入即播、15 种语言界面（自动跟随系统）、18 种格式文件关联、绝不联网。
 

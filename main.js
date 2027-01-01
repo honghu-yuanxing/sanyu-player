@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, dialog, shell, screen } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, screen, Menu } = require('electron');
 const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
@@ -26,6 +26,11 @@ const VIDEO_EXT = ['mp4', 'mkv', 'avi', 'mov', 'flv', 'wmv', 'webm', 'm4v', 'ts'
 // 简易文件日志：打包后没有控制台，出问题时可直接看 %TEMP%\sanyu-debug.log
 const LOGF = path.join(require('os').tmpdir(), 'sanyu-debug.log');
 function dbg(...a) {
+  try {
+    // 限制日志大小（约 512KB），超过后归档为 .old 重新开始，避免无限增长
+    const st = fs.statSync(LOGF, { throwIfNoEntry: false });
+    if (st && st.size > 512 * 1024) fs.renameSync(LOGF, LOGF + '.old');
+  } catch {}
   try { fs.appendFileSync(LOGF, `${new Date().toISOString()} ${a.map(x => (x && x.stack) || String(x)).join(' ')}\n`); } catch {}
 }
 
@@ -301,7 +306,19 @@ function detectLang(locale) {
 let mainLang = detectLang(app.getLocale());
 const t = (k) => (I18N_MAIN[mainLang] || I18N_MAIN.en)[k];
 
+// 语言下拉菜单用系统原生菜单：原生菜单绘制在 mpv 原生视频窗口之上，
+// 不需要隐藏/挪动视频容器，播放中的画面不会黑屏或中断。
+// 顺序/显示名由渲染层排好后传入（系统语言优先、其余按使用频率）。
 /* ---------- IPC ---------- */
+ipcMain.handle('show-lang-menu', (_e, order, labels, current, x, y) => {
+  if (!win || win.isDestroyed()) return;
+  const list = Array.isArray(order) && order.length ? order : LANG_LIST;
+  const menu = Menu.buildFromTemplate(list.map(code => ({
+    label: ((labels && labels[code]) || code) + (code === current ? '  ✓' : ''),
+    click: () => { if (win && !win.isDestroyed()) win.webContents.send('lang-chosen', code); }
+  })));
+  menu.popup({ window: win, x: Math.round(x) || undefined, y: Math.round(y) || undefined });
+});
 ipcMain.handle('app-version', () => app.getVersion());
 ipcMain.handle('app-locale', () => mainLang);
 ipcMain.on('set-language', (_e, lang) => { if (LANG_LIST.includes(lang)) mainLang = lang; });
@@ -338,7 +355,9 @@ ipcMain.handle('save-mpv-screenshot', async (_e, baseName) => {
     const clean = String(baseName || 'screenshot').replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]/g, '_').trim() || 'screenshot';
     let file = path.join(dir, `${clean}_${stamp}.png`);
     for (let i = 1; fs.existsSync(file); i++) file = path.join(dir, `${clean}_${stamp}_${i}.png`);
-    await mpv.command(['screenshot-to-file', file, 'video']);
+    const r = await mpv.command(['screenshot-to-file', file, 'video']);
+    if (!r || r.error !== 'success') throw new Error((r && r.error) || 'mpv 未响应');
+    if (!fs.existsSync(file)) throw new Error('file not created');
     return { ok: true, path: file };
   } catch (e) {
     dbg('screenshot failed', e);

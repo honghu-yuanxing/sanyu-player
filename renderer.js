@@ -440,8 +440,8 @@ $('btnMin').onclick = () => api2.win('minimize');
 $('btnMax').onclick = () => api2.win('maximize');
 $('btnClose').onclick = () => api2.win('close');
 
-// 语言下拉菜单（原生显示名 + 当前语言勾选）
-const langMenu = $('langMenu');
+// 语言菜单：用系统原生弹出菜单（主进程 Menu.popup），原生菜单绘制在 mpv
+// 视频窗口之上，打开/切换语言都不需要隐藏视频，播放中的画面不会黑屏。
 // 排序：客户系统已安装的语言排最前（按系统偏好顺序），其余按使用频率，再按默认顺序
 function langSortedOrder() {
   const use = settings.langUse || {};
@@ -457,17 +457,6 @@ function langSortedOrder() {
     .sort((a, b) => (use[b] || 0) - (use[a] || 0));
   return [...sysMatch, ...rest];
 }
-function buildLangMenu() {
-  langMenu.innerHTML = '';
-  langSortedOrder().forEach(code => {
-    const it = document.createElement('div');
-    it.className = 'lang-item' + (code === LANG ? ' active' : '');
-    it.dataset.lang = code;
-    it.innerHTML = `<span>${LANG_LABEL[code]}</span><span class="check">✓</span>`;
-    it.onclick = () => { setLang(code); };
-    langMenu.appendChild(it);
-  });
-}
 function setLang(code) {
   LANG = code;
   settings.lang = code;
@@ -475,28 +464,14 @@ function setLang(code) {
   settings.langUse = { ...langUse, [code]: (langUse[code] || 0) + 1 };
   localStorage.setItem('hhv:settings', JSON.stringify(settings));
   api2.setLanguage(code);
-  buildLangMenu();
   applyLang();
-  closeLangMenu();
-}
-// 原生视频窗口(mpv)永远盖在网页之上，会遮住下拉菜单并截走点击：
-// 菜单打开期间临时隐藏视频容器，关闭时恢复（有视频才恢复）
-function openLangMenu() {
-  langMenu.classList.remove('hidden');
-  if (current >= 0) api2.videoVisibility(false);
-}
-function closeLangMenu() {
-  if (langMenu.classList.contains('hidden')) return;
-  langMenu.classList.add('hidden');
-  if (current >= 0) api2.videoVisibility(true);
 }
 $('btnLang').onclick = (e) => {
   e.stopPropagation();
-  if (langMenu.classList.contains('hidden')) openLangMenu(); else closeLangMenu();
+  const r = e.currentTarget.getBoundingClientRect();
+  api2.showLangMenu(langSortedOrder(), LANG_LABEL, LANG, Math.round(r.left), Math.round(r.bottom + 2));
 };
-document.addEventListener('click', () => closeLangMenu());
-langMenu.onclick = (e) => e.stopPropagation();
-buildLangMenu();
+api2.onLangChosen((code) => setLang(code));
 
 volume.oninput = () => setVolume(parseFloat(volume.value));
 seek.oninput = () => {
@@ -509,7 +484,6 @@ seek.onchange = async () => {
 };
 
 stage.onclick = () => {
-  if (!langMenu.classList.contains('hidden')) return; // 菜单打开时点击只关闭菜单
   if (current >= 0) togglePlay();
 };
 
