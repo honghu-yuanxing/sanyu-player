@@ -1,7 +1,7 @@
 {
   "name": "sanyu-player",
   "version": "1.0.14",
-  "description": "三羽播放器 SANYU PLAYER - 本地视频播放器 A lightweight local video player for Windows",
+  "description": "三羽播放器 SANYU PLAYER",
   "main": "main.js",
   "license": "MIT",
   "homepage": "https://github.com/honghu-yuanxing/sanyu-video#readme",
