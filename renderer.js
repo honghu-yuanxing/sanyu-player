@@ -33,7 +33,7 @@ const I18N = {
     no_format: '未找到支持的视频格式', added: (n) => `已添加 ${n} 个文件`,
     resumed: '已恢复到上次播放位置', need_video: '请先打开视频', shot_saved: '截图已保存',
     shot_fail: '截图失败：', folder_opened: '已打开所在文件夹',
-    app: '三羽视频'
+    app: '三羽播放器'
   },
   zhHant: {
     no_video: '未開啟影片', open_video: '選擇影片', empty_hint: '拖入影片檔案，或點擊開啟',
@@ -46,7 +46,7 @@ const I18N = {
     no_format: '未找到支援的影片格式', added: (n) => `已新增 ${n} 個檔案`,
     resumed: '已恢復到上次播放位置', need_video: '請先開啟影片', shot_saved: '截圖已儲存',
     shot_fail: '截圖失敗：', folder_opened: '已開啟所在資料夾',
-    app: '三羽視頻'
+    app: '三羽播放器'
   },
   en: {
     no_video: 'No video opened', open_video: 'Open Video', empty_hint: 'Drop a video here, or click to open',
@@ -59,7 +59,7 @@ const I18N = {
     no_format: 'No supported video format found', added: (n) => `${n} file(s) added`,
     resumed: 'Resumed to last position', need_video: 'Open a video first', shot_saved: 'Screenshot saved',
     shot_fail: 'Screenshot failed: ', folder_opened: 'Folder opened',
-    app: 'SANYU VIDEO'
+    app: 'SANYU PLAYER'
   },
   ja: {
     no_video: '動画未読み込み', open_video: '動画を開く', empty_hint: '動画ファイルをドラッグ、またはクリックして開く',
@@ -72,7 +72,7 @@ const I18N = {
     no_format: '対応する動画形式が見つかりません', added: (n) => `${n} 件のファイルを追加しました`,
     resumed: '前回の再生位置から再開しました', need_video: '先に動画を開いてください', shot_saved: 'スクリーンショットを保存しました',
     shot_fail: 'スクリーンショット失敗: ', folder_opened: 'フォルダを開きました',
-    app: 'SANYU VIDEO'
+    app: 'SANYU PLAYER'
   },
   ko: {
     no_video: '동영상 없음', open_video: '동영상 열기', empty_hint: '동영상 파일을 끌어다 놓거나 클릭하여 열기',
@@ -85,7 +85,7 @@ const I18N = {
     no_format: '지원되는 동영상 형식을 찾을 수 없습니다', added: (n) => `${n}개 파일 추가됨`,
     resumed: '마지막 재생 위치에서 이어서 재생합니다', need_video: '먼저 동영상을 열어 주세요', shot_saved: '스크린샷 저장됨',
     shot_fail: '스크린샷 실패: ', folder_opened: '폴더를 열었습니다',
-    app: 'SANYU VIDEO'
+    app: 'SANYU PLAYER'
   },
   es: {
     no_video: 'Sin video', open_video: 'Abrir video', empty_hint: 'Arrastra un video aquí o haz clic para abrir',
@@ -98,7 +98,7 @@ const I18N = {
     no_format: 'No se encontró un formato de video compatible', added: (n) => `${n} archivo(s) añadidos`,
     resumed: 'Continuando desde la última posición', need_video: 'Abre un video primero', shot_saved: 'Captura guardada',
     shot_fail: 'Error al capturar: ', folder_opened: 'Carpeta abierta',
-    app: 'SANYU VIDEO'
+    app: 'SANYU PLAYER'
   },
   fr: {
     no_video: 'Aucune vidéo', open_video: 'Ouvrir une vidéo', empty_hint: 'Glissez une vidéo ici, ou cliquez pour ouvrir',
@@ -111,7 +111,7 @@ const I18N = {
     no_format: 'Aucun format vidéo pris en charge', added: (n) => `${n} fichier(s) ajouté(s)`,
     resumed: 'Reprise à la dernière position', need_video: "Ouvrez d'abord une vidéo", shot_saved: 'Capture enregistrée',
     shot_fail: 'Échec de la capture : ', folder_opened: 'Dossier ouvert',
-    app: 'SANYU VIDEO'
+    app: 'SANYU PLAYER'
   },
   de: {
     no_video: 'Kein Video geöffnet', open_video: 'Video öffnen', empty_hint: 'Video hierher ziehen oder klicken zum Öffnen',
@@ -124,7 +124,7 @@ const I18N = {
     no_format: 'Kein unterstütztes Videoformat gefunden', added: (n) => `${n} Datei(en) hinzugefügt`,
     resumed: 'An letzter Position fortgesetzt', need_video: 'Zuerst ein Video öffnen', shot_saved: 'Screenshot gespeichert',
     shot_fail: 'Screenshot fehlgeschlagen: ', folder_opened: 'Ordner geöffnet',
-    app: 'SANYU VIDEO'
+    app: 'SANYU PLAYER'
   },
   pt: {
     no_video: 'Nenhum vídeo aberto', open_video: 'Abrir vídeo', empty_hint: 'Arraste um vídeo aqui, ou clique para abrir',
@@ -137,7 +137,7 @@ const I18N = {
     no_format: 'Nenhum formato de vídeo compatível encontrado', added: (n) => `${n} arquivo(s) adicionados`,
     resumed: 'Retomado da última posição', need_video: 'Abra um vídeo primeiro', shot_saved: 'Captura salva',
     shot_fail: 'Falha na captura: ', folder_opened: 'Pasta aberta',
-    app: 'SANYU VIDEO'
+    app: 'SANYU PLAYER'
   },
   ru: {
     no_video: 'Видео не открыто', open_video: 'Открыть видео', empty_hint: 'Перетащите видео сюда или нажмите, чтобы открыть',
@@ -150,7 +150,7 @@ const I18N = {
     no_format: 'Поддерживаемый формат видео не найден', added: (n) => `Добавлено файлов: ${n}`,
     resumed: 'Продолжение с последней позиции', need_video: 'Сначала откройте видео', shot_saved: 'Снимок сохранён',
     shot_fail: 'Ошибка снимка: ', folder_opened: 'Папка открыта',
-    app: 'SANYU VIDEO'
+    app: 'SANYU PLAYER'
   },
   it: {
     no_video: 'Nessun video aperto', open_video: 'Apri video', empty_hint: 'Trascina un video qui, oppure clicca per aprire',
@@ -163,7 +163,7 @@ const I18N = {
     no_format: 'Nessun formato video supportato trovato', added: (n) => `${n} file aggiunti`,
     resumed: "Ripresa dall'ultima posizione", need_video: 'Apri prima un video', shot_saved: 'Screenshot salvato',
     shot_fail: 'Screenshot non riuscito: ', folder_opened: 'Cartella aperta',
-    app: 'SANYU VIDEO'
+    app: 'SANYU PLAYER'
   },
   tr: {
     no_video: 'Video açılmadı', open_video: 'Video Aç', empty_hint: 'Bir video sürükleyip bırakın veya açmak için tıklayın',
@@ -176,7 +176,7 @@ const I18N = {
     no_format: 'Desteklenen video biçimi bulunamadı', added: (n) => `${n} dosya eklendi`,
     resumed: 'Son konumdan devam ediliyor', need_video: 'Önce bir video açın', shot_saved: 'Ekran görüntüsü kaydedildi',
     shot_fail: 'Ekran görüntüsü başarısız: ', folder_opened: 'Klasör açıldı',
-    app: 'SANYU VIDEO'
+    app: 'SANYU PLAYER'
   },
   vi: {
     no_video: 'Chưa mở video', open_video: 'Mở video', empty_hint: 'Kéo thả video vào đây, hoặc bấm để mở',
@@ -189,7 +189,7 @@ const I18N = {
     no_format: 'Không tìm thấy định dạng video được hỗ trợ', added: (n) => `Đã thêm ${n} tệp`,
     resumed: 'Tiếp tục từ vị trí phát gần nhất', need_video: 'Hãy mở video trước', shot_saved: 'Đã lưu ảnh chụp',
     shot_fail: 'Chụp màn hình thất bại: ', folder_opened: 'Đã mở thư mục',
-    app: 'SANYU VIDEO'
+    app: 'SANYU PLAYER'
   },
   th: {
     no_video: 'ยังไม่ได้เปิดวิดีโอ', open_video: 'เปิดวิดีโอ', empty_hint: 'ลากไฟล์วิดีโอมาวาง หรือคลิกเพื่อเปิด',
@@ -202,7 +202,7 @@ const I18N = {
     no_format: 'ไม่พบรูปแบบวิดีโอที่รองรับ', added: (n) => `เพิ่ม ${n} ไฟล์แล้ว`,
     resumed: 'เล่นต่อจากตำแหน่งล่าสุด', need_video: 'กรุณาเปิดวิดีโอก่อน', shot_saved: 'บันทึกภาพแล้ว',
     shot_fail: 'จับภาพไม่สำเร็จ: ', folder_opened: 'เปิดโฟลเดอร์แล้ว',
-    app: 'SANYU VIDEO'
+    app: 'SANYU PLAYER'
   },
   ar: {
     no_video: 'لم يُفتح أي فيديو', open_video: 'فتح فيديو', empty_hint: 'اسحب ملف فيديو إلى هنا، أو انقر للفتح',
@@ -215,7 +215,7 @@ const I18N = {
     no_format: 'لم يتم العثور على صيغة فيديو مدعومة', added: (n) => `تمت إضافة ${n} ملف`,
     resumed: 'تم الاستئناف من آخر موضع', need_video: 'افتح فيديو أولاً', shot_saved: 'تم حفظ اللقطة',
     shot_fail: 'فشلت اللقطة: ', folder_opened: 'تم فتح المجلد',
-    app: 'SANYU VIDEO'
+    app: 'SANYU PLAYER'
   }
 };
 // 语言循环顺序（下拉菜单按此排列）

@@ -1,6 +1,6 @@
 {
   "appId": "com.sanyu.video",
-  "productName": "三羽视频",
+  "productName": "三羽播放器",
   "asar": false,
   "electronDist": "node_modules/electron/dist",
   "directories": {
@@ -68,7 +68,7 @@
         "dat",
         "asf"
       ],
-      "name": "SanyuVideo.Video",
+      "name": "SanyuPlayer.Video",
       "description": "视频文件 Video File",
       "icon": "app-icon-v4.ico",
       "role": "Viewer"
@@ -81,11 +81,11 @@
     "allowToChangeInstallationDirectory": true,
     "createDesktopShortcut": "always",
     "createStartMenuShortcut": true,
-    "shortcutName": "三羽视频",
+    "shortcutName": "三羽播放器",
     "runAfterFinish": true,
     "deleteAppDataOnUninstall": true,
     "installerIcon": "app-icon-v4.ico",
     "uninstallerIcon": "app-icon-v4.ico",
-    "artifactName": "三羽视频-自用版-${version}.exe"
+    "artifactName": "三羽播放器-自用版-${version}.exe"
   }
 }

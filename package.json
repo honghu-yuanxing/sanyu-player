@@ -1,7 +1,7 @@
 {
-  "name": "sanyu-video",
-  "version": "1.0.11",
-  "description": "三羽视频 SANYU VIDEO - 本地视频播放器 A lightweight local video player for Windows",
+  "name": "sanyu-player",
+  "version": "1.0.12",
+  "description": "三羽播放器 SANYU PLAYER - 本地视频播放器 A lightweight local video player for Windows",
   "main": "main.js",
   "license": "MIT",
   "homepage": "https://github.com/honghu-yuanxing/sanyu-video#readme",
@@ -23,14 +23,14 @@
     "start": "electron .",
     "dist": "electron-builder --win nsis"
   },
-  "author": "三羽视频 SANYU VIDEO",
+  "author": "三羽播放器 SANYU PLAYER",
   "devDependencies": {
     "electron": "^45.7.0",
     "electron-builder": "^25.1.8"
   },
   "build": {
     "appId": "com.sanyu.video",
-    "productName": "三羽视频",
+    "productName": "三羽播放器",
     "asar": false,
     "electronDist": "node_modules/electron/dist",
     "directories": {
@@ -98,7 +98,7 @@
           "dat",
           "asf"
         ],
-        "name": "SanyuVideo.Video",
+        "name": "SanyuPlayer.Video",
         "description": "视频文件 Video File",
         "icon": "app-icon-v4.ico",
         "role": "Viewer"
@@ -110,10 +110,10 @@
       "allowElevation": true,
       "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
-      "shortcutName": "三羽视频",
+      "shortcutName": "三羽播放器",
       "runAfterFinish": true,
       "deleteAppDataOnUninstall": true,
-      "artifactName": "三羽视频-安装包-${version}.exe"
+      "artifactName": "三羽播放器-安装包-${version}.exe"
     }
   }
 }

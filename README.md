@@ -1,12 +1,12 @@
-# 三羽视频 | SANYU VIDEO
+# 三羽播放器 | SANYU PLAYER
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey)
-![Version](https://img.shields.io/badge/version-1.0.6-green)
+![Version](https://img.shields.io/badge/version-1.0.12-green)
 
-三根羽毛，一个播放器。基于 Electron + mpv 的本地视频播放器：拖入即播、双语言界面（自动跟随系统）、18 种格式文件关联、绝不联网。
+三根羽毛，一个播放器。基于 Electron + mpv 的本地视频播放器：拖入即播、15 种语言界面（自动跟随系统）、18 种格式文件关联、绝不联网。
 
-> Three feathers, one player. A local video player for Windows built on Electron + mpv: drag-and-drop playback, automatic English/Chinese UI, 18 file-format associations, and strictly zero network access.
+> Three feathers, one player. A local video player for Windows built on Electron + mpv: drag-and-drop playback, 15-language UI, 18 file-format associations, and strictly zero network access.
 
 | 主界面 Main Window | 播放中 Playback |
 | --- | --- |
@@ -14,18 +14,18 @@
 
 ## Download | 下载
 
-到 [Releases](../../releases) 下载最新版 `SanyuVideo-Setup-x.x.x.exe`：
+到 [Releases](../../releases) 下载最新版 `SanyuPlayer-Setup-x.x.x.exe`：
 
-- 双击即装，固定安装到 `%LOCALAPPDATA%\Programs\sanyu-video`，无需管理员权限、无需预装 Python
+- 双击即装，固定安装到 `%LOCALAPPDATA%\Programs\sanyu-player`，无需管理员权限、无需预装 Python
 - 安装自动创建桌面快捷方式；安装目录附 `DISCLAIMER.txt`（使用条款）与许可证全文
 - **系统要求**：Windows 10 / 11（64 位）
 
 English notes:
 
-- One-click install to `%LOCALAPPDATA%\Programs\sanyu-video` (no admin rights, no Python required)
+- One-click install to `%LOCALAPPDATA%\Programs\sanyu-player` (no admin rights, no Python required)
 - Desktop shortcut is created automatically; `DISCLAIMER.txt` and license texts are included in the install folder
 - **Requires** Windows 10 / 11 (64-bit)
-- The UI language follows your system language automatically (English for non-Chinese systems). Switch anytime with the **EN / 中** button in the title bar
+- The UI language follows your system language automatically (English for non-Chinese systems). Switch anytime with the language button in the title bar
 - The app is not code-signed: if Windows SmartScreen appears on first run, click **More info → Run anyway** (once)
 
 > **首次运行提示**：程序未做数字签名，Windows 可能弹出「Windows 已保护你的电脑」。点「更多信息」→「仍要运行」即可，只需操作一次。
@@ -160,7 +160,7 @@ npm run dist
 本软件在用户本机运行，不含任何联网、遥测、数据采集或自动更新检查功能。偏好与播放进度仅保存在本机。开发者不接触、不保存任何用户数据。
 
 **七、知识产权**
-本软件的名称「三羽视频」及英文标识「SANYU VIDEO」、图标及界面设计的权利归开发者所有。源代码依 [MIT 许可](LICENSE)开放使用。使用者通过 Issues 提交的反馈与代码补丁，视为同意按 MIT 许可无偿使用与再分发。
+本软件的名称「三羽播放器」及英文标识「SANYU PLAYER」、图标及界面设计的权利归开发者所有。源代码依 [MIT 许可](LICENSE)开放使用。使用者通过 Issues 提交的反馈与代码补丁，视为同意按 MIT 许可无偿使用与再分发。
 
 **八、第三方组件、开源许可与专利**
 第三方开源组件适用各自独立的许可协议，许可证全文随安装包分发。本软件自有代码与 mpv 之间为聚合关系，GPL 不延伸至自有代码。内置编解码涉及 H.264/HEVC/AAC 等专利，本项目不随附任何专利许可。
@@ -172,18 +172,18 @@ npm run dist
 
 ## 卸载 Uninstall
 
-- 设置 → 应用 → 已安装的应用 → 找到「三羽视频」→ 卸载
-- 或在安装目录运行 `Uninstall 三羽视频.exe`
+- 设置 → 应用 → 已安装的应用 → 找到「三羽播放器」→ 卸载
+- 或在安装目录运行 `Uninstall 三羽播放器.exe`
 
 卸载删除程序文件与本机偏好数据，不删除视频文件。
 
 ## 常见问题 FAQ
 
 **双击视频仍用别的播放器打开？**
-Windows 对默认程序有哈希保护，安装程序无法静默修改。右键视频 → 打开方式 → 选择其他应用 → 三羽视频 → 勾选「始终使用此应用」。
+Windows 对默认程序有哈希保护，安装程序无法静默修改。右键视频 → 打开方式 → 选择其他应用 → 三羽播放器 → 勾选「始终使用此应用」。
 
-**How do I set SANYU VIDEO as the default player?**
-Right-click a video → Open with → Choose another app → **SANYU VIDEO** → check "Always".
+**How do I set SANYU PLAYER as the default player?**
+Right-click a video → Open with → Choose another app → **SANYU PLAYER** → check "Always".
 
 **首次运行提示「Windows 已保护你的电脑」？**
 程序未签名，属正常现象。点「更多信息」→「仍要运行」，只需一次。
