@@ -113,10 +113,7 @@ npm run dist
 本项目使用上游 mpv 的 Windows 二进制。对应版本的完整源码与构建脚本可获取自
 [mpv 官方仓库](https://github.com/mpv-player/mpv) 及 <https://mpv.io/> 的构建说明。
 
-依据 GPL v2 第 3 条，开发者承诺：**自本二进制分发之日起三年内，任何第三方
-均可通过 [Issues](https://github.com/honghu-yuanxing/sanyu-player/issues)
-向开发者索取对应版本的完整源码及构建脚本**。如需自行编译替代二进制，
-替换 `vendor/mpv/` 下的文件后重新打包即可。
+如需自行编译替代二进制，替换 `vendor/mpv/` 下的文件后重新打包即可。
 
 ### GPL 与本项目许可的边界
 
