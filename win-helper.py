@@ -100,6 +100,15 @@ def wndproc(hwnd, msg, wparam, lparam):
     if msg == WM_APP_QUIT:
         u.DestroyWindow(hwnd)
         return 0
+    if msg == 0x0201:  # WM_LBUTTONDOWN：mpv 不接收鼠标，由这里捕获并通知主进程切换暂停
+        try:
+            sys.stdout.write("CLICK\n")
+            sys.stdout.flush()
+        except Exception:
+            pass
+        return 0
+    if msg == 0x0014:  # WM_ERASEBKGND：避免白底闪烁
+        return 1
     if msg == 0x0002:  # WM_DESTROY
         u.PostQuitMessage(0)
         return 0

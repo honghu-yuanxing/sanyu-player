@@ -244,7 +244,15 @@ function applyLang() {
     btn.title = 'Language / 语言';
   }
   document.documentElement.lang = LANG === 'zhHant' ? 'zh-Hant' : (LANG === 'zhHans' ? 'zh-Hans' : (LANG === 'en' ? 'en' : LANG));
-  if (current < 0) { $('titleFile').textContent = t('no_video'); document.title = t('app'); }
+  // 切换语言时恢复标题栏文件名（data-i18n 会把它清成"未打开视频"）
+  if (current >= 0 && playlist[current]) {
+    const nm = nameOf(playlist[current].path);
+    $('titleFile').textContent = nm;
+    document.title = nm + ' - ' + t('app');
+  } else {
+    $('titleFile').textContent = t('no_video');
+    document.title = t('app');
+  }
 }
 
 /* ---------- 工具 ---------- */
@@ -461,15 +469,30 @@ function buildLangMenu() {
 function setLang(code) {
   LANG = code;
   settings.lang = code;
-  settings.langUse = { ...(settings.langUse || {}), [code]: (settings.langUse[code] || 0) + 1 };
+  const langUse = settings.langUse || {};
+  settings.langUse = { ...langUse, [code]: (langUse[code] || 0) + 1 };
   localStorage.setItem('hhv:settings', JSON.stringify(settings));
   api2.setLanguage(code);
   buildLangMenu();
   applyLang();
-  langMenu.classList.add('hidden');
+  closeLangMenu();
 }
-$('btnLang').onclick = (e) => { e.stopPropagation(); langMenu.classList.toggle('hidden'); };
-document.addEventListener('click', () => langMenu.classList.add('hidden'));
+// 原生视频窗口(mpv)永远盖在网页之上，会遮住下拉菜单并截走点击：
+// 菜单打开期间临时隐藏视频容器，关闭时恢复（有视频才恢复）
+function openLangMenu() {
+  langMenu.classList.remove('hidden');
+  if (current >= 0) api2.videoVisibility(false);
+}
+function closeLangMenu() {
+  if (langMenu.classList.contains('hidden')) return;
+  langMenu.classList.add('hidden');
+  if (current >= 0) api2.videoVisibility(true);
+}
+$('btnLang').onclick = (e) => {
+  e.stopPropagation();
+  if (langMenu.classList.contains('hidden')) openLangMenu(); else closeLangMenu();
+};
+document.addEventListener('click', () => closeLangMenu());
 langMenu.onclick = (e) => e.stopPropagation();
 buildLangMenu();
 
@@ -483,7 +506,10 @@ seek.onchange = async () => {
   seeking = false;
 };
 
-stage.onclick = () => { if (current >= 0) togglePlay(); };
+stage.onclick = () => {
+  if (!langMenu.classList.contains('hidden')) return; // 菜单打开时点击只关闭菜单
+  if (current >= 0) togglePlay();
+};
 
 // 拖放
 let dragDepth = 0;

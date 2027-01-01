@@ -121,12 +121,24 @@ function startMpv() {
   containerHelper.on('exit', () => { containerHelper = null; });
 
   let started = false;
+  let outBuf = '';
   containerHelper.stdout.on('data', (d) => {
-    if (started) return;
-    const m = d.toString().match(/HWND=(\d+)/);
-    if (!m) return;
-    started = true;
-    const containerHwnd = parseInt(m[1], 10);
+    outBuf += d.toString();
+    let idx;
+    while ((idx = outBuf.indexOf('\n')) >= 0) {
+      const line = outBuf.slice(0, idx).trim();
+      outBuf = outBuf.slice(idx + 1);
+      if (!started) {
+        const m = line.match(/HWND=(\d+)/);
+        if (m) { started = true; onContainerReady(parseInt(m[1], 10)); }
+      } else if (line === 'CLICK') {
+        // 点击视频画面 = 播放/暂停（mpv 原生窗口不转发鼠标，只能在容器层捕获）
+        if (mpv && mpv.ready) mpv.command(['cycle', 'pause']);
+      }
+    }
+  });
+
+  function onContainerReady(containerHwnd) {
     console.log('[HELPER] container hwnd', containerHwnd);
 
     // 2) mpv 嵌入容器（不是整个 Electron 窗口）
@@ -157,7 +169,7 @@ function startMpv() {
     };
     init();
     setTimeout(syncGeometry, 500);
-  });
+  }
 }
 
 app.whenReady().then(() => {
