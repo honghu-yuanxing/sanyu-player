@@ -14,7 +14,7 @@ contextBridge.exposeInMainWorld('bridge', {
   mpvCommand: (cmd) => ipcRenderer.invoke('mpv-command', cmd),
   mpvLoad: (files) => ipcRenderer.invoke('mpv-load', files),
   mpvState: () => ipcRenderer.invoke('mpv-state'),
-  mpvScreenshot: () => ipcRenderer.invoke('save-mpv-screenshot'),
+  mpvScreenshot: (baseName) => ipcRenderer.invoke('save-mpv-screenshot', baseName),
   openFolder: (filePath) => ipcRenderer.send('open-folder', filePath),
   playlistVisibility: (visible) => ipcRenderer.send('playlist-visibility', visible),
   videoVisibility: (visible) => ipcRenderer.send('video-visibility', visible),

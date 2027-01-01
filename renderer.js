@@ -396,8 +396,10 @@ async function toggleFullscreen() {
 async function screenshot() {
   if (current < 0) { toast(t('need_video')); return; }
   try {
-    const ok = await api2.mpvScreenshot();
-    if (ok) toast(t('shot_saved'));
+    const item = playlist[current];
+    const res = await api2.mpvScreenshot(item ? item.name : 'screenshot');
+    if (res && res.ok) toast(t('shot_saved') + '：' + res.path);
+    else toast(t('shot_fail') + ((res && res.error) || ''));
   } catch (e) { toast(t('shot_fail') + e.message); }
 }
 async function openFiles() {

@@ -1,6 +1,6 @@
 {
   "name": "sanyu-player",
-  "version": "1.0.12",
+  "version": "1.0.14",
   "description": "三羽播放器 SANYU PLAYER - 本地视频播放器 A lightweight local video player for Windows",
   "main": "main.js",
   "license": "MIT",
@@ -105,14 +105,17 @@
       }
     ],
     "nsis": {
-      "oneClick": true,
+      "oneClick": false,
       "perMachine": false,
       "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
       "shortcutName": "三羽播放器",
       "runAfterFinish": true,
       "deleteAppDataOnUninstall": true,
+      "installerIcon": "app-icon-v4.ico",
+      "uninstallerIcon": "app-icon-v4.ico",
       "artifactName": "三羽播放器-安装包-${version}.exe"
     }
   }

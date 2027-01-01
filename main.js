@@ -182,14 +182,6 @@ function startMpv() {
   }
 }
 
-app.whenReady().then(() => {
-  if (process.platform === 'win32') app.setAppUserModelId('com.sanyu.video');
-  createWindow();
-  app.on('activate', () => {
-    if (BrowserWindow.getAllWindows().length === 0) createWindow();
-  });
-});
-
 function quitHelper() {
   if (containerHelper) {
     try { containerHelper.stdin.write('quit\n'); } catch {}
@@ -204,10 +196,10 @@ app.on('window-all-closed', () => {
 });
 app.on('before-quit', () => { if (mpv) mpv.destroy(); quitHelper(); });
 
-// 单实例
+// 单实例：必须在 ready 之前申请锁，第二个实例直接退出并把文件交给已有窗口
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
-  app.quit();
+  app.exit(0);
 } else {
   app.on('second-instance', (_event, argv) => {
     const file = argv.slice(1).find((a) => VIDEO_EXT.includes(path.extname(a).slice(1).toLowerCase()));
@@ -219,6 +211,15 @@ if (!gotLock) {
       if (win.isMinimized()) win.restore();
       win.focus();
     }
+  });
+  app.whenReady().then(() => {
+    if (process.platform === 'win32') app.setAppUserModelId('com.sanyu.video');
+    // 启动时预先建好截图文件夹，客户打开「图片」就能看到
+    try { fs.mkdirSync(path.join(app.getPath('pictures'), '三羽播放器截图'), { recursive: true }); } catch {}
+    createWindow();
+    app.on('activate', () => {
+      if (BrowserWindow.getAllWindows().length === 0) createWindow();
+    });
   });
 }
 const startFile = process.argv.slice(1).find((a) => VIDEO_EXT.includes(path.extname(a).slice(1).toLowerCase()));
@@ -325,16 +326,24 @@ ipcMain.handle('save-image', async (_e, dataUrl, defaultName) => {
   return true;
 });
 
-ipcMain.handle('save-mpv-screenshot', async () => {
-  if (!mpv || !mpv.ready) return false;
-  const res = await dialog.showSaveDialog(win, {
-    title: t('saveTitle'),
-    defaultPath: t('screenshot'),
-    filters: [{ name: t('pngFiles'), extensions: ['png'] }]
-  });
-  if (res.canceled) return false;
-  await mpv.command(['screenshot-to-file', res.filePath, 'video']);
-  return true;
+// 截图统一保存到「图片\三羽播放器截图」，不弹保存对话框，文件名：视频名_日期-时间.png
+ipcMain.handle('save-mpv-screenshot', async (_e, baseName) => {
+  if (!mpv || !mpv.ready) return { ok: false, error: 'player not ready' };
+  try {
+    const dir = path.join(app.getPath('pictures'), '三羽播放器截图');
+    fs.mkdirSync(dir, { recursive: true });
+    const d = new Date();
+    const p2 = (n) => String(n).padStart(2, '0');
+    const stamp = `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}`;
+    const clean = String(baseName || 'screenshot').replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]/g, '_').trim() || 'screenshot';
+    let file = path.join(dir, `${clean}_${stamp}.png`);
+    for (let i = 1; fs.existsSync(file); i++) file = path.join(dir, `${clean}_${stamp}_${i}.png`);
+    await mpv.command(['screenshot-to-file', file, 'video']);
+    return { ok: true, path: file };
+  } catch (e) {
+    dbg('screenshot failed', e);
+    return { ok: false, error: String((e && e.message) || e) };
+  }
 });
 
 // 打开当前视频所在文件夹，并选中该文件

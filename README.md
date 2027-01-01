@@ -2,7 +2,7 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey)
-![Version](https://img.shields.io/badge/version-1.0.12-green)
+![Version](https://img.shields.io/badge/version-1.0.14-green)
 
 三根羽毛，一个播放器。基于 Electron + mpv 的本地视频播放器：拖入即播、15 种语言界面（自动跟随系统）、18 种格式文件关联、绝不联网。
 
@@ -16,14 +16,15 @@
 
 到 [Releases](../../releases) 下载最新版 `SanyuPlayer-Setup-x.x.x.exe`：
 
-- 双击即装，固定安装到 `%LOCALAPPDATA%\Programs\sanyu-player`，无需管理员权限、无需预装 Python
-- 安装自动创建桌面快捷方式；安装目录附 `DISCLAIMER.txt`（使用条款）与许可证全文
+- 安装包只有一个版本：默认安装到 `%LOCALAPPDATA%\Programs\sanyu-player`，安装时可点「浏览/更改目录」换到其他盘或文件夹
+- 无需管理员权限、无需预装 Python；安装自动创建桌面快捷方式，安装目录附 `DISCLAIMER.txt`（使用条款）与许可证全文
 - **系统要求**：Windows 10 / 11（64 位）
 
 English notes:
 
-- One-click install to `%LOCALAPPDATA%\Programs\sanyu-player` (no admin rights, no Python required)
-- Desktop shortcut is created automatically; `DISCLAIMER.txt` and license texts are included in the install folder
+- Single installer: defaults to `%LOCALAPPDATA%\Programs\sanyu-player`, and you can choose another drive/folder during setup
+- No admin rights and no Python required; desktop shortcut is created automatically, `DISCLAIMER.txt` and license texts are included in the install folder
+- Screenshots are saved automatically to `Pictures\三羽播放器截图` (`%USERPROFILE%\Pictures\三羽播放器截图`)
 - **Requires** Windows 10 / 11 (64-bit)
 - The UI language follows your system language automatically (English for non-Chinese systems). Switch anytime with the language button in the title bar
 - The app is not code-signed: if Windows SmartScreen appears on first run, click **More info → Run anyway** (once)
@@ -35,10 +36,10 @@ English notes:
 - 拖入视频文件即可播放，或点击「选择视频」打开 · Drag-and-drop or click to open
 - 播放列表：批量打开、上/下一个切换 · Playlist with batch open and prev/next
 - 倍速播放（0.5x ~ 2x）· Variable speed playback
-- 视频截图 · Video screenshot
+- 视频截图：点相机按钮或按 `C`，自动保存到 `图片\三羽播放器截图`（详见下方「截图保存在哪里」）· Video screenshot saved to `Pictures\三羽播放器截图`
 - 全屏播放，鼠标静止 2.5 秒自动隐藏控制栏，`Esc` 退出 · Immersive fullscreen with auto-hiding controls
 - 记住每个视频的播放位置，下次自动续播 · Per-file resume
-- 界面语言自动跟随系统，标题栏可手动切换 中/EN · UI language follows system, manual toggle in title bar
+- 界面语言自动跟随系统，标题栏下拉可手动切换 15 种语言（含简体/繁體中文）· 15-language UI, follows system and switchable from the title bar
 - 关联 18 种常见视频格式，双击直接打开 · 18 file-format associations
 - **不联网、无遥测、无广告** · No network, no telemetry, no ads
 
@@ -176,6 +177,18 @@ npm run dist
 - 或在安装目录运行 `Uninstall 三羽播放器.exe`
 
 卸载删除程序文件与本机偏好数据，不删除视频文件。
+
+## 截图保存在哪里 Where are screenshots saved
+
+点击控制栏的**相机按钮**（或按快捷键 `C`）即可截图，不会弹出保存对话框，图片直接保存到：
+
+```
+C:\Users\<你的用户名>\Pictures\三羽播放器截图
+```
+
+即「此电脑 → 图片 → 三羽播放器截图」。文件夹在安装后首次启动播放器时自动创建（不用等到第一次截图、也无需手动新建）；文件名格式为 `视频名_日期-时间.png`（例如 `演示视频_20270101-153720.png`），同一秒重复截图会自动加 `_1`、`_2` 序号，不会覆盖旧图。截图只包含画面，不含播放器控制栏。
+
+Screenshots (camera button or `C`) are saved automatically to `%USERPROFILE%\Pictures\三羽播放器截图`, named `<video-name>_<YYYYMMDD-HHmmss>.png`. The folder is created automatically on first launch after installation; existing files are never overwritten.
 
 ## 常见问题 FAQ
 
