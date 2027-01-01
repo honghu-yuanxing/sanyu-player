@@ -212,15 +212,70 @@ const I18N_MAIN = {
   en: {
     openTitle: 'Open Video', videoFiles: 'Video Files', allFiles: 'All Files',
     saveTitle: 'Save Screenshot', pngFiles: 'PNG Image', screenshot: 'screenshot.png'
+  },
+  ja: {
+    openTitle: '動画を開く', videoFiles: '動画ファイル', allFiles: 'すべてのファイル',
+    saveTitle: 'スクリーンショットを保存', pngFiles: 'PNG 画像', screenshot: 'screenshot.png'
+  },
+  ko: {
+    openTitle: '동영상 열기', videoFiles: '동영상 파일', allFiles: '모든 파일',
+    saveTitle: '스크린샷 저장', pngFiles: 'PNG 이미지', screenshot: 'screenshot.png'
+  },
+  es: {
+    openTitle: 'Abrir video', videoFiles: 'Archivos de video', allFiles: 'Todos los archivos',
+    saveTitle: 'Guardar captura', pngFiles: 'Imagen PNG', screenshot: 'captura.png'
+  },
+  fr: {
+    openTitle: 'Ouvrir une vidéo', videoFiles: 'Fichiers vidéo', allFiles: 'Tous les fichiers',
+    saveTitle: 'Enregistrer la capture', pngFiles: 'Image PNG', screenshot: 'capture.png'
+  },
+  de: {
+    openTitle: 'Video öffnen', videoFiles: 'Videodateien', allFiles: 'Alle Dateien',
+    saveTitle: 'Screenshot speichern', pngFiles: 'PNG-Bild', screenshot: 'screenshot.png'
+  },
+  pt: {
+    openTitle: 'Abrir vídeo', videoFiles: 'Arquivos de vídeo', allFiles: 'Todos os arquivos',
+    saveTitle: 'Salvar captura', pngFiles: 'Imagem PNG', screenshot: 'captura.png'
+  },
+  ru: {
+    openTitle: 'Открыть видео', videoFiles: 'Видеофайлы', allFiles: 'Все файлы',
+    saveTitle: 'Сохранить снимок', pngFiles: 'Изображение PNG', screenshot: 'screenshot.png'
+  },
+  it: {
+    openTitle: 'Apri video', videoFiles: 'File video', allFiles: 'Tutti i file',
+    saveTitle: 'Salva screenshot', pngFiles: 'Immagine PNG', screenshot: 'screenshot.png'
+  },
+  tr: {
+    openTitle: 'Video Aç', videoFiles: 'Video Dosyaları', allFiles: 'Tüm Dosyalar',
+    saveTitle: 'Ekran Görüntüsünü Kaydet', pngFiles: 'PNG Görüntüsü', screenshot: 'ekran-goruntusu.png'
+  },
+  vi: {
+    openTitle: 'Mở video', videoFiles: 'Tệp video', allFiles: 'Tất cả tệp',
+    saveTitle: 'Lưu ảnh chụp', pngFiles: 'Ảnh PNG', screenshot: 'anh-chup.png'
+  },
+  th: {
+    openTitle: 'เปิดวิดีโอ', videoFiles: 'ไฟล์วิดีโอ', allFiles: 'ทุกไฟล์',
+    saveTitle: 'บันทึกภาพหน้าจอ', pngFiles: 'ภาพ PNG', screenshot: 'screenshot.png'
+  },
+  ar: {
+    openTitle: 'فتح فيديو', videoFiles: 'ملفات الفيديو', allFiles: 'كل الملفات',
+    saveTitle: 'حفظ اللقطة', pngFiles: 'صورة PNG', screenshot: 'screenshot.png'
   }
 };
-let mainLang = String(app.getLocale() || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+const LANG_LIST = ['zh', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'tr', 'vi', 'th', 'ar'];
+function detectLang(locale) {
+  const l = String(locale || 'en').toLowerCase();
+  if (l.startsWith('zh')) return 'zh';
+  for (const code of LANG_LIST) { if (code !== 'zh' && l.startsWith(code)) return code; }
+  return 'en';
+}
+let mainLang = detectLang(app.getLocale());
 const t = (k) => (I18N_MAIN[mainLang] || I18N_MAIN.en)[k];
 
 /* ---------- IPC ---------- */
 ipcMain.handle('app-version', () => app.getVersion());
 ipcMain.handle('app-locale', () => mainLang);
-ipcMain.on('set-language', (_e, lang) => { if (lang === 'zh' || lang === 'en') mainLang = lang; });
+ipcMain.on('set-language', (_e, lang) => { if (LANG_LIST.includes(lang)) mainLang = lang; });
 
 ipcMain.handle('open-file-dialog', async () => {
   const res = await dialog.showOpenDialog(win, {

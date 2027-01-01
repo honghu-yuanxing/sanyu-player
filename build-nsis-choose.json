@@ -86,6 +86,6 @@
     "deleteAppDataOnUninstall": true,
     "installerIcon": "app-icon-v4.ico",
     "uninstallerIcon": "app-icon-v4.ico",
-    "artifactName": "三羽视频-自选目录版-${version}.exe"
+    "artifactName": "三羽视频-自用版-${version}.exe"
   }
 }
