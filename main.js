@@ -271,7 +271,7 @@ if (!gotLock) {
   app.whenReady().then(() => {
     if (process.platform === 'win32') app.setAppUserModelId('com.sanyu.video');
     // 启动时预先建好截图文件夹，客户打开「图片」就能看到
-    try { fs.mkdirSync(path.join(app.getPath('pictures'), '三羽播放器截图'), { recursive: true }); } catch {}
+    try { fs.mkdirSync(shotDir(), { recursive: true }); } catch {}
     createWindow();
     app.on('activate', () => {
       if (BrowserWindow.getAllWindows().length === 0) createWindow();
@@ -357,6 +357,35 @@ function detectLang(locale) {
 let mainLang = detectLang(app.getLocale());
 const t = (k) => (I18N_MAIN[mainLang] || I18N_MAIN.en)[k];
 
+// 截图目录名按界面语言本地化；已有旧中文目录时继续沿用，避免老用户找不到旧截图
+const LEGACY_SHOT_DIR = '三羽播放器截图';
+const SHOT_DIR_NAMES = {
+  zhHans: '三羽播放器截图',
+  zhHant: '三羽播放器截圖',
+  en: 'Sanyu Player Screenshots',
+  ja: 'SANYU PLAYER スクリーンショット',
+  ko: 'SANYU PLAYER 스크린샷',
+  es: 'Capturas de Sanyu Player',
+  fr: 'Captures Sanyu Player',
+  de: 'Sanyu Player Bildschirmfotos',
+  pt: 'Capturas do Sanyu Player',
+  ru: 'Снимки Sanyu Player',
+  it: 'Schermate Sanyu Player',
+  tr: 'Sanyu Player Ekran Görüntüleri',
+  vi: 'Ảnh chụp Sanyu Player',
+  th: 'ภาพหน้าจอ Sanyu Player',
+  ar: 'لقطات Sanyu Player'
+};
+function resolveShotDir(picturesRoot, lang, exists) {
+  const legacy = path.join(picturesRoot, LEGACY_SHOT_DIR);
+  const localized = path.join(picturesRoot, SHOT_DIR_NAMES[lang] || SHOT_DIR_NAMES.en);
+  if (localized !== legacy && exists(legacy) && !exists(localized)) return legacy;
+  return localized;
+}
+function shotDir() {
+  return resolveShotDir(app.getPath('pictures'), mainLang, p => fs.existsSync(p));
+}
+
 // 语言下拉菜单用系统原生菜单：原生菜单绘制在 mpv 原生视频窗口之上，
 // 不需要隐藏/挪动视频容器，播放中的画面不会黑屏或中断。
 // 顺序/显示名由渲染层排好后传入（系统语言优先、其余按使用频率）。
@@ -398,7 +427,7 @@ ipcMain.handle('save-image', async (_e, dataUrl, defaultName) => {
 ipcMain.handle('save-mpv-screenshot', async (_e, baseName) => {
   if (!mpv || !mpv.ready) return { ok: false, error: 'player not ready' };
   try {
-    const dir = path.join(app.getPath('pictures'), '三羽播放器截图');
+    const dir = shotDir();
     fs.mkdirSync(dir, { recursive: true });
     const d = new Date();
     const p2 = (n) => String(n).padStart(2, '0');
